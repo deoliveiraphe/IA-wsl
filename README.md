@@ -215,10 +215,10 @@ Depois, Ctrl+Shift+R no navegador.
 Tabela de comandos e o atalho `ia-wsl-login` (menu, `--status`, `--all`) estão no [passo 8 do tutorial](#8-logins).
 
 ## Atualizar uma instalação existente
-Atualiza a distro já criada para uma versão nova do repositório, sem recriá-la (dados e logins ficam). No PowerShell:
+Atualiza a distro já criada para uma versão nova do repositório, sem recriá-la (dados e logins ficam). Funciona também em clone feito com `--depth 1`. No PowerShell:
 
 ```powershell
-git -C "$env:USERPROFILE\IA-wsl" fetch --tags@@DEPTH@@
+git -C "$env:USERPROFILE\IA-wsl" fetch --tags
 git -C "$env:USERPROFILE\IA-wsl" checkout v1.0.2
 powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\IA-wsl\windows\new-distro.ps1" -Name ia-wsl -Update
 wsl --terminate ia-wsl
