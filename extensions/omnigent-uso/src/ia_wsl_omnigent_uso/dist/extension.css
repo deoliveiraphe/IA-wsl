@@ -1,0 +1,22 @@
+:root { --bg:#fff; --fg:#18181b; --muted:#71717a; --card:#fafafa; --border:#e4e4e7; --track:#e4e4e7; --ok:#16a34a; --warn:#d97706; --crit:#dc2626; --alert-bg:#fef3c7; --alert-fg:#78350f; }
+:root[data-theme="dark"] { --bg:#09090b; --fg:#fafafa; --muted:#a1a1aa; --card:#18181b; --border:#27272a; --track:#27272a; --ok:#22c55e; --warn:#f59e0b; --crit:#ef4444; --alert-bg:#422006; --alert-fg:#fde68a; }
+html, body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.uso { max-width:720px; margin:0 auto; padding:24px 20px 40px; }
+.uso-head h1 { font-size:20px; margin:0 0 2px; }
+.uso-sub { color:var(--muted); margin:0 0 18px; }
+.uso-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:14px; }
+.uso-card-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; }
+.uso-card-head h2 { font-size:15px; margin:0; }
+.uso-age { color:var(--muted); font-size:12px; }
+.uso-age.warn { color:var(--warn); font-weight:600; }
+.uso-warn, .uso-alert { background:var(--alert-bg); color:var(--alert-fg); border-radius:6px; padding:8px 10px; margin:6px 0 10px; font-size:13px; }
+.uso-alert { margin-bottom:14px; }
+.uso-empty { color:var(--muted); margin:4px 0 0; }
+.uso-row { margin:10px 0 12px; }
+.uso-row-top { display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px; }
+.uso-label { font-weight:500; }
+.uso-pct { font-variant-numeric:tabular-nums; }
+.uso-bar { height:8px; background:var(--track); border-radius:99px; overflow:hidden; }
+.uso-fill { height:100%; border-radius:99px; transition:width .3s; }
+.uso-fill.ok { background:var(--ok); } .uso-fill.warn { background:var(--warn); } .uso-fill.crit { background:var(--crit); }
+.uso-reset { color:var(--muted); font-size:12px; margin-top:4px; }

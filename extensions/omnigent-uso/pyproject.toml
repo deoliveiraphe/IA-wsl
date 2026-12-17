@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ia-wsl-omnigent-uso"
+version = "1.0.0"
+description = "Aba Uso (limites de plano Claude Code / Codex / agy) para o Omnigent 0.26.0"
+requires-python = ">=3.11"
+dependencies = ["omnigent==0.26.0"]
+
+[project.entry-points."omnigent.extensions"]
+uso = "ia_wsl_omnigent_uso:manifest"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ia_wsl_omnigent_uso = ["dist/*.js", "dist/*.css"]

@@ -70,7 +70,7 @@ def publish(base: str, name: str) -> None:
         if mine[0]["name"] != name:
             api(base, "PATCH", f"/v1/projects/{mine[0]['id']}", {"name": name})
     else:
-        api(base, "POST", "/v1/projects", {"name": name, "icon": "\U0001F4CA"})
+        api(base, "POST", "/v1/projects", {"name": name, "config": {"icon": "\U0001F4CA"}})
 
 
 def collect() -> str:

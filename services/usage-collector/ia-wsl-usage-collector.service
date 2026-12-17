@@ -1,0 +1,16 @@
+[Unit]
+Description=ia-wsl: coletor de uso (Claude Code / Codex / agy) para a aba Uso do Omnigent
+After=default.target
+
+[Service]
+Type=simple
+# Ajuste OMNIGENT_URL se o servidor nao estiver na 6767. Somente localhost e aceito.
+Environment=OMNIGENT_URL=http://127.0.0.1:6767
+ExecStart=/usr/bin/python3 %h/.local/share/ia-wsl/usage-collector/collector.py --interval 30
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target
