@@ -8,8 +8,68 @@
     "n": 1
    },
    {
+    "en": "Save prompt",
+    "pt": "Salvar prompt",
+    "n": 1
+   },
+   {
+    "en": "Restore default",
+    "pt": "Restaurar padrão",
+    "n": 1
+   },
+   {
+    "en": "Using a custom prompt",
+    "pt": "Usando um prompt personalizado",
+    "n": 1
+   },
+   {
+    "en": "Using the built-in prompt",
+    "pt": "Usando o prompt integrado",
+    "n": 1
+   },
+   {
+    "en": "Run now",
+    "pt": "Executar agora",
+    "n": 2
+   },
+   {
+    "en": "Current host only",
+    "pt": "Somente o host atual",
+    "n": 1
+   },
+   {
+    "en": "Current host or new sandbox",
+    "pt": "Host atual ou novo sandbox",
+    "n": 1
+   },
+   {
+    "en": "Any available host",
+    "pt": "Qualquer host disponível",
+    "n": 1
+   },
+   {
+    "en": "Admin settings",
+    "pt": "Configurações de administrador",
+    "n": 1
+   },
+   {
+    "en": "Server-wide settings for all users.",
+    "pt": "Configurações de todo o servidor, para todos os usuários.",
+    "n": 1
+   },
+   {
     "en": "Loading...",
     "pt": "Carregando...",
+    "n": 1
+   },
+   {
+    "en": "Nested agents",
+    "pt": "Agentes aninhados",
+    "n": 1
+   },
+   {
+    "en": "You don't have permission to manage server settings.",
+    "pt": "Você não tem permissão para gerenciar as configurações do servidor.",
     "n": 1
    }
   ],
@@ -52,9 +112,49 @@
   ],
   "ApprovalCard-CD5Uz9DH.js": [
    {
+    "en": "Type something",
+    "pt": "Digite algo",
+    "n": 2
+   },
+   {
+    "en": "Custom answer",
+    "pt": "Resposta personalizada",
+    "n": 2
+   },
+   {
+    "en": "Prev",
+    "pt": "Anterior",
+    "n": 1
+   },
+   {
+    "en": "Submit",
+    "pt": "Enviar",
+    "n": 2
+   },
+   {
     "en": "Cancel",
     "pt": "Cancelar",
     "n": 3
+   },
+   {
+    "en": "Reject plan",
+    "pt": "Rejeitar plano",
+    "n": 1
+   },
+   {
+    "en": "Yes, and use auto mode",
+    "pt": "Sim, e usar o modo automático",
+    "n": 1
+   },
+   {
+    "en": "Yes, manually approve edits",
+    "pt": "Sim, aprovando as edições manualmente",
+    "n": 2
+   },
+   {
+    "en": "Reject with feedback",
+    "pt": "Rejeitar com feedback",
+    "n": 1
    },
    {
     "en": "Disable word wrap",
@@ -67,14 +167,64 @@
     "n": 1
    },
    {
+    "en": "Copy result",
+    "pt": "Copiar resultado",
+    "n": 1
+   },
+   {
     "en": "None",
     "pt": "Nenhum",
+    "n": 1
+   },
+   {
+    "en": "Copy file",
+    "pt": "Copiar arquivo",
+    "n": 1
+   },
+   {
+    "en": "Copy diff",
+    "pt": "Copiar diff",
+    "n": 1
+   },
+   {
+    "en": "Show request",
+    "pt": "Mostrar solicitação",
+    "n": 1
+   },
+   {
+    "en": "Requested by sub-agent",
+    "pt": "Solicitado por subagente",
+    "n": 1
+   },
+   {
+    "en": "Runs outside the sandbox.",
+    "pt": "Executa fora do sandbox.",
     "n": 1
    },
    {
     "en": "Approve",
     "pt": "Aprovar",
     "n": 4
+   },
+   {
+    "en": "Approve for this session",
+    "pt": "Aprovar para esta sessão",
+    "n": 1
+   },
+   {
+    "en": "Always allow",
+    "pt": "Sempre permitir",
+    "n": 1
+   },
+   {
+    "en": "Approve & switch to auto mode",
+    "pt": "Aprovar e mudar para o modo automático",
+    "n": 1
+   },
+   {
+    "en": "Accept & allow all edits",
+    "pt": "Aceitar e permitir todas as edições",
+    "n": 1
    },
    {
     "en": "Reject",
@@ -87,8 +237,58 @@
     "n": 1
    },
    {
+    "en": "Retry sending",
+    "pt": "Tentar enviar novamente",
+    "n": 1
+   },
+   {
+    "en": "Plan rejected",
+    "pt": "Plano rejeitado",
+    "n": 1
+   },
+   {
+    "en": "Resolved elsewhere",
+    "pt": "Resolvido em outro lugar",
+    "n": 1
+   },
+   {
+    "en": "Plan approved",
+    "pt": "Plano aprovado",
+    "n": 1
+   },
+   {
+    "en": "Command approval",
+    "pt": "Aprovação de comando",
+    "n": 1
+   },
+   {
+    "en": "Plan review",
+    "pt": "Revisão do plano",
+    "n": 1
+   },
+   {
+    "en": "Choose an option",
+    "pt": "Escolha uma opção",
+    "n": 1
+   },
+   {
     "en": "Approval required",
     "pt": "Aprovação necessária",
+    "n": 1
+   },
+   {
+    "en": "Open approval page",
+    "pt": "Abrir página de aprovação",
+    "n": 1
+   },
+   {
+    "en": "Allow link",
+    "pt": "Permitir link",
+    "n": 1
+   },
+   {
+    "en": "Decline",
+    "pt": "Recusar",
     "n": 1
    }
   ],
@@ -262,6 +462,11 @@
    {
     "en": "Retry",
     "pt": "Tentar novamente",
+    "n": 1
+   },
+   {
+    "en": "No sessions",
+    "pt": "Nenhuma sessão",
     "n": 1
    },
    {
@@ -1093,8 +1298,68 @@
   ],
   "ForkSessionDialog-DtEC7cVE.js": [
    {
+    "en": "Working directory path",
+    "pt": "Caminho do diretório de trabalho",
+    "n": 1
+   },
+   {
+    "en": "Browse directories",
+    "pt": "Navegar pelos diretórios",
+    "n": 1
+   },
+   {
+    "en": "Recent",
+    "pt": "Recentes",
+    "n": 1
+   },
+   {
+    "en": "Matches",
+    "pt": "Correspondências",
+    "n": 1
+   },
+   {
     "en": "Loading…",
     "pt": "Carregando…",
+    "n": 1
+   },
+   {
+    "en": "Session created",
+    "pt": "Sessão criada",
+    "n": 1
+   },
+   {
+    "en": "Couldn't create the session",
+    "pt": "Não foi possível criar a sessão",
+    "n": 1
+   },
+   {
+    "en": "Creating session…",
+    "pt": "Criando sessão…",
+    "n": 1
+   },
+   {
+    "en": "No repositories selected. The fork starts in an empty workspace.",
+    "pt": "Nenhum repositório selecionado. A bifurcação começa em um workspace vazio.",
+    "n": 1
+   },
+   {
+    "en": "The agent starts in this repository. Remove it to start with an empty workspace.",
+    "pt": "O agente começa neste repositório. Remova-o para começar com um workspace vazio.",
+    "n": 1
+   },
+   {
+    "en": "Same sandbox",
+    "pt": "Mesmo sandbox",
+    "n": 1
+   },
+   {
+    "en": "Fork of ${t}",
+    "pt": "Bifurcação de ${t}",
+    "n": 1
+   },
+   {
+    "en": "Select a host to list models",
+    "pt": "Selecione um host para listar os modelos",
     "n": 1
    },
    {
@@ -1108,13 +1373,43 @@
     "n": 1
    },
    {
+    "en": "Reasoning effort",
+    "pt": "Esforço de raciocínio",
+    "n": 1
+   },
+   {
     "en": "Default",
     "pt": "Padrão",
     "n": 1
    },
    {
+    "en": "Approval",
+    "pt": "Aprovação",
+    "n": 1
+   },
+   {
+    "en": "Mode",
+    "pt": "Modo",
+    "n": 1
+   },
+   {
     "en": "Cancel",
     "pt": "Cancelar",
+    "n": 1
+   },
+   {
+    "en": "Clone session",
+    "pt": "Clonar sessão",
+    "n": 2
+   },
+   {
+    "en": "Clone & start",
+    "pt": "Clonar e iniciar",
+    "n": 2
+   },
+   {
+    "en": "The fork keeps the original session's model settings.",
+    "pt": "A bifurcação mantém as configurações de modelo da sessão original.",
     "n": 1
    },
    {
@@ -1128,13 +1423,148 @@
     "n": 1
    },
    {
+    "en": "Finish or clear the repository URL before cloning.",
+    "pt": "Conclua ou limpe a URL do repositório antes de clonar.",
+    "n": 1
+   },
+   {
+    "en": "Pick a working directory.",
+    "pt": "Escolha um diretório de trabalho.",
+    "n": 1
+   },
+   {
+    "en": "Resolving the host's home directory…",
+    "pt": "Resolvendo o diretório pessoal do host…",
+    "n": 1
+   },
+   {
+    "en": "Enter an absolute path, like /home/you/project or ~/project.",
+    "pt": "Informe um caminho absoluto, como /home/voce/projeto ou ~/projeto.",
+    "n": 1
+   },
+   {
+    "en": "Pick a host to start the clone on.",
+    "pt": "Escolha um host para iniciar o clone.",
+    "n": 1
+   },
+   {
+    "en": "This host is offline.",
+    "pt": "Este host está offline.",
+    "n": 1
+   },
+   {
+    "en": "Couldn't clone the session. Try again.",
+    "pt": "Não foi possível clonar a sessão. Tente novamente.",
+    "n": 1
+   },
+   {
+    "en": "Working directory",
+    "pt": "Diretório de trabalho",
+    "n": 1
+   },
+   {
+    "en": "The original session ran on a different host, so pick a directory on this one.",
+    "pt": "A sessão original rodou em outro host; escolha um diretório neste.",
+    "n": 1
+   },
+   {
+    "en": "Type a path or browse…",
+    "pt": "Digite um caminho ou navegue…",
+    "n": 1
+   },
+   {
+    "en": "Select a host to choose a directory.",
+    "pt": "Selecione um host para escolher um diretório.",
+    "n": 1
+   },
+   {
+    "en": "Git worktree (optional)",
+    "pt": "Worktree do git (opcional)",
+    "n": 1
+   },
+   {
     "en": "Host",
     "pt": "Host",
     "n": 1
    },
    {
+    "en": "No hosts connected yet. Connect one from your terminal:",
+    "pt": "Nenhum host conectado ainda. Conecte um pelo terminal:",
+    "n": 1
+   },
+   {
+    "en": "No hosts online. Reconnect from your terminal to start the clone:",
+    "pt": "Nenhum host online. Reconecte pelo terminal para iniciar o clone:",
+    "n": 1
+   },
+   {
+    "en": "Select a host or sandbox",
+    "pt": "Selecione um host ou sandbox",
+    "n": 1
+   },
+   {
     "en": "Select a host",
     "pt": "Selecione um host",
+    "n": 1
+   },
+   {
+    "en": "Connect a host from your terminal",
+    "pt": "Conecte um host pelo terminal",
+    "n": 1
+   },
+   {
+    "en": "Connect another host from your terminal",
+    "pt": "Conecte outro host pelo terminal",
+    "n": 1
+   },
+   {
+    "en": "Agent",
+    "pt": "Agente",
+    "n": 1
+   },
+   {
+    "en": "This profile has been updated since the original session.",
+    "pt": "Este perfil foi atualizado desde a sessão original.",
+    "n": 1
+   },
+   {
+    "en": "Checking current branches…",
+    "pt": "Verificando as branches atuais…",
+    "n": 1
+   },
+   {
+    "en": "Choose what to clone into the new sandbox. Changes here only apply to the fork.",
+    "pt": "Escolha o que clonar no novo sandbox. As alterações aqui valem apenas para a bifurcação.",
+    "n": 1
+   },
+   {
+    "en": "Name a git branch to work in an isolated copy.",
+    "pt": "Dê um nome a uma branch do git para trabalhar em uma cópia isolada.",
+    "n": 1
+   },
+   {
+    "en": "Large sessions can take a minute. You can close this, and it continues in the background.",
+    "pt": "Sessões grandes podem levar um minuto. Você pode fechar isto; continua em segundo plano.",
+    "n": 1
+   },
+   {
+    "en": "Copies this session's history into a new session you own",
+    "pt": "Copia o histórico desta sessão para uma nova sessão sua",
+    "n": 1
+   },
+   {
+    "en": "Continue in another directory",
+    "pt": "Continuar em outro diretório",
+    "n": 1
+   },
+   {
+    "en": "Fork from this response",
+    "pt": "Bifurcar a partir desta resposta",
+    "n": 1
+   },
+   {
+    "en": "What does cloning do?",
+    "pt": "O que a clonagem faz?",
     "n": 1
    }
   ],
@@ -1301,8 +1731,133 @@
   ],
   "InboxPage-DKkhBjUc.js": [
    {
+    "en": "Open automation ${r}",
+    "pt": "Abrir automação ${r}",
+    "n": 1
+   },
+   {
+    "en": "Mark failed ${r} as read",
+    "pt": "Marcar ${r} com falha como lida",
+    "n": 1
+   },
+   {
+    "en": "Open interrupted “${r}”",
+    "pt": "Abrir “${r}” interrompida",
+    "n": 1
+   },
+   {
+    "en": "Dismiss interrupted “${r}”",
+    "pt": "Dispensar “${r}” interrompida",
+    "n": 1
+   },
+   {
+    "en": "Open “${n}” to respond",
+    "pt": "Abrir “${n}” para responder",
+    "n": 1
+   },
+   {
+    "en": "Open “${n}”",
+    "pt": "Abrir “${n}”",
+    "n": 1
+   },
+   {
+    "en": "Open file in “${n}”",
+    "pt": "Abrir arquivo em “${n}”",
+    "n": 1
+   },
+   {
+    "en": "Open “${r}”",
+    "pt": "Abrir “${r}”",
+    "n": 1
+   },
+   {
+    "en": "Mark “${r}” as read",
+    "pt": "Marcar “${r}” como lida",
+    "n": 1
+   },
+   {
+    "en": "Reply to “${r}”…",
+    "pt": "Responder a “${r}”…",
+    "n": 1
+   },
+   {
     "en": "All",
     "pt": "Todas",
+    "n": 1
+   },
+   {
+    "en": "Unread",
+    "pt": "Não lidas",
+    "n": 2
+   },
+   {
+    "en": "Awaiting response",
+    "pt": "Aguardando resposta",
+    "n": 1
+   },
+   {
+    "en": "Nothing waiting on you",
+    "pt": "Nada esperando por você",
+    "n": 1
+   },
+   {
+    "en": "When an agent replies or needs your input, or someone comments on a file, it will show up here.",
+    "pt": "Quando um agente responder ou precisar de você, ou alguém comentar em um arquivo, aparecerá aqui.",
+    "n": 1
+   },
+   {
+    "en": "You’re all caught up",
+    "pt": "Você está em dia",
+    "n": 1
+   },
+   {
+    "en": "New agent replies and unseen file comments will show up here.",
+    "pt": "Novas respostas de agentes e comentários de arquivos não vistos aparecerão aqui.",
+    "n": 1
+   },
+   {
+    "en": "No approvals waiting",
+    "pt": "Nenhuma aprovação pendente",
+    "n": 1
+   },
+   {
+    "en": "When an agent needs your input, it will show up here.",
+    "pt": "Quando um agente precisar de você, aparecerá aqui.",
+    "n": 1
+   },
+   {
+    "en": "Follow-ups, related information, and reminders about your recent work will show up here.",
+    "pt": "Acompanhamentos, informações relacionadas e lembretes sobre seu trabalho recente aparecerão aqui.",
+    "n": 1
+   },
+   {
+    "en": "Couldn’t mark every suggestion as read. Try again.",
+    "pt": "Não foi possível marcar todas as sugestões como lidas. Tente novamente.",
+    "n": 1
+   },
+   {
+    "en": "Resumed ${s}",
+    "pt": "${s} retomada",
+    "n": 1
+   },
+   {
+    "en": "Automation failed",
+    "pt": "A automação falhou",
+    "n": 1
+   },
+   {
+    "en": "Open automation",
+    "pt": "Abrir automação",
+    "n": 1
+   },
+   {
+    "en": "Mark as read",
+    "pt": "Marcar como lida",
+    "n": 2
+   },
+   {
+    "en": "Run interrupted",
+    "pt": "Execução interrompida",
     "n": 1
    },
    {
@@ -1311,8 +1866,53 @@
     "n": 5
    },
    {
+    "en": "Resume",
+    "pt": "Retomar",
+    "n": 1
+   },
+   {
+    "en": "Approval needed",
+    "pt": "Aprovação necessária",
+    "n": 1
+   },
+   {
     "en": "Open file",
     "pt": "Abrir arquivo",
+    "n": 1
+   },
+   {
+    "en": "Reply sent to ${a}",
+    "pt": "Resposta enviada a ${a}",
+    "n": 1
+   },
+   {
+    "en": "Reply sent. The agent’s answer will show up here.",
+    "pt": "Resposta enviada. A resposta do agente aparecerá aqui.",
+    "n": 1
+   },
+   {
+    "en": "Reply to ${a}",
+    "pt": "Responder a ${a}",
+    "n": 1
+   },
+   {
+    "en": "Send",
+    "pt": "Enviar",
+    "n": 1
+   },
+   {
+    "en": "Inbox",
+    "pt": "Caixa de entrada",
+    "n": 1
+   },
+   {
+    "en": "Mark all as read",
+    "pt": "Marcar tudo como lido",
+    "n": 1
+   },
+   {
+    "en": "Inbox filter",
+    "pt": "Filtro da caixa de entrada",
     "n": 1
    },
    {
@@ -1326,13 +1926,73 @@
     "n": 1
    },
    {
+    "en": "Retry settings",
+    "pt": "Tentar as configurações novamente",
+    "n": 1
+   },
+   {
     "en": "Couldn’t load suggestions.",
     "pt": "Não foi possível carregar as sugestões.",
     "n": 1
    },
    {
+    "en": "Retry suggestions",
+    "pt": "Tentar as sugestões novamente",
+    "n": 1
+   },
+   {
+    "en": "Couldn’t load automation failures.",
+    "pt": "Não foi possível carregar as falhas de automação.",
+    "n": 1
+   },
+   {
+    "en": "Retry automations",
+    "pt": "Tentar as automações novamente",
+    "n": 1
+   },
+   {
+    "en": "Loading inbox…",
+    "pt": "Carregando a caixa de entrada…",
+    "n": 1
+   },
+   {
+    "en": "Nothing waiting in the loaded items",
+    "pt": "Nada pendente nos itens carregados",
+    "n": 1
+   },
+   {
+    "en": "Checking remaining sessions…",
+    "pt": "Verificando as sessões restantes…",
+    "n": 1
+   },
+   {
+    "en": "Load more sessions",
+    "pt": "Carregar mais sessões",
+    "n": 1
+   },
+   {
+    "en": "Load more suggestions",
+    "pt": "Carregar mais sugestões",
+    "n": 1
+   },
+   {
+    "en": "Check more automations",
+    "pt": "Verificar mais automações",
+    "n": 1
+   },
+   {
+    "en": "Posted from",
+    "pt": "Publicado de",
+    "n": 1
+   },
+   {
     "en": "Source",
     "pt": "Código-fonte",
+    "n": 1
+   },
+   {
+    "en": "Reply…",
+    "pt": "Responder…",
     "n": 1
    }
   ],
@@ -2560,9 +3220,19 @@
     "n": 1
    },
    {
+    "en": "Mode",
+    "pt": "Modo",
+    "n": 1
+   },
+   {
     "en": "Default",
     "pt": "Padrão",
     "n": 2
+   },
+   {
+    "en": "No host selected",
+    "pt": "Nenhum host selecionado",
+    "n": 8
    },
    {
     "en": "Host",
@@ -2970,9 +3640,19 @@
     "n": 1
    },
    {
+    "en": "Working directory",
+    "pt": "Diretório de trabalho",
+    "n": 1
+   },
+   {
     "en": "Default branch",
     "pt": "Branch padrão",
     "n": 1
+   },
+   {
+    "en": "Agent",
+    "pt": "Agente",
+    "n": 2
    },
    {
     "en": "Not allowed",
@@ -3035,6 +3715,11 @@
     "n": 1
    },
    {
+    "en": "Unread",
+    "pt": "Não lidas",
+    "n": 2
+   },
+   {
     "en": "Remove",
     "pt": "Remover",
     "n": 1
@@ -3077,6 +3762,16 @@
    {
     "en": "Close",
     "pt": "Fechar",
+    "n": 1
+   },
+   {
+    "en": "No sessions",
+    "pt": "Nenhuma sessão",
+    "n": 1
+   },
+   {
+    "en": "Load more sessions",
+    "pt": "Carregar mais sessões",
     "n": 1
    }
   ],
@@ -3613,6 +4308,11 @@
     "n": 18
    },
    {
+    "en": "Recent",
+    "pt": "Recentes",
+    "n": 2
+   },
+   {
     "en": "Approved",
     "pt": "Aprovado",
     "n": 2
@@ -3766,6 +4466,11 @@
     "en": "Linking…",
     "pt": "Vinculando…",
     "n": 2
+   },
+   {
+    "en": "Agent",
+    "pt": "Agente",
+    "n": 1
    },
    {
     "en": "All",
@@ -4021,8 +4726,38 @@
     "n": 1
    },
    {
+    "en": "No hosts connected yet. Connect one from your terminal:",
+    "pt": "Nenhum host conectado ainda. Conecte um pelo terminal:",
+    "n": 1
+   },
+   {
+    "en": "Select a host or sandbox",
+    "pt": "Selecione um host ou sandbox",
+    "n": 1
+   },
+   {
     "en": "Select a host",
     "pt": "Selecione um host",
+    "n": 1
+   },
+   {
+    "en": "Working directory",
+    "pt": "Diretório de trabalho",
+    "n": 1
+   },
+   {
+    "en": "Type a path or browse…",
+    "pt": "Digite um caminho ou navegue…",
+    "n": 1
+   },
+   {
+    "en": "Enter an absolute path, like /home/you/project or ~/project.",
+    "pt": "Informe um caminho absoluto, como /home/voce/projeto ou ~/projeto.",
+    "n": 1
+   },
+   {
+    "en": "Agent",
+    "pt": "Agente",
     "n": 1
    }
   ],
@@ -4230,13 +4965,88 @@
     "n": 1
    },
    {
+    "en": "Please update host",
+    "pt": "Atualize o host",
+    "n": 1
+   },
+   {
     "en": "Settings",
     "pt": "Configurações",
     "n": 1
    },
    {
+    "en": "Plugins",
+    "pt": "Plugins",
+    "n": 1
+   },
+   {
+    "en": "No skills found.",
+    "pt": "Nenhuma skill encontrada.",
+    "n": 1
+   },
+   {
+    "en": "Loading skill contents…",
+    "pt": "Carregando o conteúdo da skill…",
+    "n": 1
+   },
+   {
+    "en": "Couldn't load skill contents.",
+    "pt": "Não foi possível carregar o conteúdo da skill.",
+    "n": 1
+   },
+   {
+    "en": "Contents",
+    "pt": "Conteúdo",
+    "n": 1
+   },
+   {
+    "en": "No MCPs found.",
+    "pt": "Nenhum MCP encontrado.",
+    "n": 1
+   },
+   {
+    "en": "Managed by your organization",
+    "pt": "Gerenciado pela sua organização",
+    "n": 1
+   },
+   {
+    "en": "Omnigent sessions only",
+    "pt": "Somente sessões do Omnigent",
+    "n": 1
+   },
+   {
+    "en": "Couldn't reach this MCP server.",
+    "pt": "Não foi possível alcançar este servidor MCP.",
+    "n": 1
+   },
+   {
+    "en": "Connected",
+    "pt": "Conectado",
+    "n": 1
+   },
+   {
+    "en": "Needs auth",
+    "pt": "Requer autenticação",
+    "n": 1
+   },
+   {
+    "en": "Failed to connect",
+    "pt": "Falha ao conectar",
+    "n": 3
+   },
+   {
     "en": "Off",
     "pt": "Desativado",
+    "n": 1
+   },
+   {
+    "en": "Loading tools...",
+    "pt": "Carregando ferramentas...",
+    "n": 1
+   },
+   {
+    "en": "No tools reported.",
+    "pt": "Nenhuma ferramenta informada.",
     "n": 1
    },
    {
@@ -4245,9 +5055,44 @@
     "n": 3
    },
    {
+    "en": "Search agent harnesses...",
+    "pt": "Buscar harnesses de agentes...",
+    "n": 1
+   },
+   {
     "en": "All",
     "pt": "Todas",
     "n": 1
+   },
+   {
+    "en": "Configured",
+    "pt": "Configurado",
+    "n": 2
+   },
+   {
+    "en": "This server offers no harnesses to set up.",
+    "pt": "Este servidor não oferece harnesses para configurar.",
+    "n": 1
+   },
+   {
+    "en": "No harnesses match “${t}”.",
+    "pt": "Nenhum harness corresponde a “${t}”.",
+    "n": 1
+   },
+   {
+    "en": "No installed harnesses.",
+    "pt": "Nenhum harness instalado.",
+    "n": 1
+   },
+   {
+    "en": "Connect an online host to see which harnesses are installed and to set them up.",
+    "pt": "Conecte um host online para ver quais harnesses estão instalados e configurá-los.",
+    "n": 1
+   },
+   {
+    "en": "Machine",
+    "pt": "Máquina",
+    "n": 3
    },
    {
     "en": "Select a host",
@@ -4255,13 +5100,93 @@
     "n": 2
    },
    {
+    "en": "Providers",
+    "pt": "Provedores",
+    "n": 1
+   },
+   {
+    "en": "Uses an API key configured on this host",
+    "pt": "Usa uma chave de API configurada neste host",
+    "n": 1
+   },
+   {
     "en": "Personal subscription",
     "pt": "Assinatura pessoal",
     "n": 1
    },
    {
+    "en": "Signed in",
+    "pt": "Conectado",
+    "n": 2
+   },
+   {
+    "en": "Uses the harness's own login on this host",
+    "pt": "Usa o login do próprio harness neste host",
+    "n": 2
+   },
+   {
+    "en": "No providers configured",
+    "pt": "Nenhum provedor configurado",
+    "n": 1
+   },
+   {
+    "en": "Needs reconfiguration",
+    "pt": "Requer reconfiguração",
+    "n": 2
+   },
+   {
+    "en": "Sign-in expired",
+    "pt": "Login expirado",
+    "n": 2
+   },
+   {
+    "en": "Not signed in",
+    "pt": "Não conectado",
+    "n": 1
+   },
+   {
+    "en": "Not checked",
+    "pt": "Não verificado",
+    "n": 1
+   },
+   {
     "en": "Set up",
     "pt": "Configurar",
+    "n": 1
+   },
+   {
+    "en": "Checked just now.",
+    "pt": "Verificado agora há pouco.",
+    "n": 1
+   },
+   {
+    "en": "Loading launch settings…",
+    "pt": "Carregando configurações de inicialização…",
+    "n": 1
+   },
+   {
+    "en": "Startup configuration",
+    "pt": "Configuração de inicialização",
+    "n": 1
+   },
+   {
+    "en": "Command",
+    "pt": "Comando",
+    "n": 1
+   },
+   {
+    "en": "Executable not found.",
+    "pt": "Executável não encontrado.",
+    "n": 1
+   },
+   {
+    "en": "Environment",
+    "pt": "Ambiente",
+    "n": 1
+   },
+   {
+    "en": "Inherited values are not listed.",
+    "pt": "Valores herdados não são listados.",
     "n": 1
    },
    {
@@ -4277,6 +5202,11 @@
    {
     "en": "Try again",
     "pt": "Tentar novamente",
+    "n": 1
+   },
+   {
+    "en": "Waiting for the host…",
+    "pt": "Aguardando o host…",
     "n": 1
    },
    {
@@ -4310,8 +5240,33 @@
     "n": 1
    },
    {
+    "en": "Agent saved",
+    "pt": "Agente salvo",
+    "n": 1
+   },
+   {
     "en": "Could not save the agent.",
     "pt": "Não foi possível salvar o agente.",
+    "n": 1
+   },
+   {
+    "en": "This agent was removed or is no longer accessible.",
+    "pt": "Este agente foi removido ou não está mais acessível.",
+    "n": 1
+   },
+   {
+    "en": "Custom agents",
+    "pt": "Agentes personalizados",
+    "n": 6
+   },
+   {
+    "en": "Agent configuration",
+    "pt": "Configuração do agente",
+    "n": 1
+   },
+   {
+    "en": "The agent name cannot be changed.",
+    "pt": "O nome do agente não pode ser alterado.",
     "n": 1
    },
    {
@@ -4320,13 +5275,143 @@
     "n": 1
    },
    {
+    "en": "No MCP servers listed.",
+    "pt": "Nenhum servidor MCP listado.",
+    "n": 2
+   },
+   {
+    "en": "Changes apply to sessions on their next turn.",
+    "pt": "As alterações valem para as sessões no próximo turno.",
+    "n": 2
+   },
+   {
+    "en": "Reload latest",
+    "pt": "Recarregar o mais recente",
+    "n": 1
+   },
+   {
     "en": "Cancel",
     "pt": "Cancelar",
     "n": 7
    },
    {
+    "en": "Loading configuration…",
+    "pt": "Carregando configuração…",
+    "n": 1
+   },
+   {
+    "en": "Discard unsaved changes?",
+    "pt": "Descartar alterações não salvas?",
+    "n": 1
+   },
+   {
+    "en": "Your changes have not been saved.",
+    "pt": "Suas alterações não foram salvas.",
+    "n": 1
+   },
+   {
+    "en": "Server name",
+    "pt": "Nome do servidor",
+    "n": 1
+   },
+   {
+    "en": "Undo removal",
+    "pt": "Desfazer remoção",
+    "n": 1
+   },
+   {
+    "en": "Remove server",
+    "pt": "Remover servidor",
+    "n": 1
+   },
+   {
+    "en": "Will be removed when you save.",
+    "pt": "Será removido ao salvar.",
+    "n": 1
+   },
+   {
+    "en": "Description (optional)",
+    "pt": "Descrição (opcional)",
+    "n": 1
+   },
+   {
+    "en": "Arguments (one per row)",
+    "pt": "Argumentos (um por linha)",
+    "n": 1
+   },
+   {
+    "en": "Add argument",
+    "pt": "Adicionar argumento",
+    "n": 1
+   },
+   {
+    "en": "Environment variables",
+    "pt": "Variáveis de ambiente",
+    "n": 1
+   },
+   {
+    "en": "Configured · keep",
+    "pt": "Configurado · manter",
+    "n": 1
+   },
+   {
     "en": "Replace",
     "pt": "Substituir",
+    "n": 1
+   },
+   {
+    "en": "Remove credential",
+    "pt": "Remover credencial",
+    "n": 1
+   },
+   {
+    "en": "New value (may be empty)",
+    "pt": "Novo valor (pode ficar vazio)",
+    "n": 1
+   },
+   {
+    "en": "Add header",
+    "pt": "Adicionar cabeçalho",
+    "n": 1
+   },
+   {
+    "en": "Add variable",
+    "pt": "Adicionar variável",
+    "n": 1
+   },
+   {
+    "en": "Managed server · read-only",
+    "pt": "Servidor gerenciado · somente leitura",
+    "n": 1
+   },
+   {
+    "en": "Could not refresh this agent.",
+    "pt": "Não foi possível atualizar este agente.",
+    "n": 1
+   },
+   {
+    "en": "Could not load this agent.",
+    "pt": "Não foi possível carregar este agente.",
+    "n": 1
+   },
+   {
+    "en": "Custom agent",
+    "pt": "Agente personalizado",
+    "n": 1
+   },
+   {
+    "en": "Loading agent…",
+    "pt": "Carregando agente…",
+    "n": 1
+   },
+   {
+    "en": "Agent not found. It may have been removed or belong to another user.",
+    "pt": "Agente não encontrado. Ele pode ter sido removido ou pertencer a outro usuário.",
+    "n": 1
+   },
+   {
+    "en": "Search agents…",
+    "pt": "Buscar agentes…",
     "n": 1
    },
    {
@@ -4335,8 +5420,63 @@
     "n": 1
    },
    {
+    "en": "Built-in agents",
+    "pt": "Agentes integrados",
+    "n": 1
+   },
+   {
+    "en": "Built-in & server agents",
+    "pt": "Agentes integrados e do servidor",
+    "n": 1
+   },
+   {
+    "en": "No matching server agents.",
+    "pt": "Nenhum agente do servidor correspondente.",
+    "n": 1
+   },
+   {
+    "en": "No server agents.",
+    "pt": "Nenhum agente do servidor.",
+    "n": 1
+   },
+   {
+    "en": "Your agents",
+    "pt": "Seus agentes",
+    "n": 1
+   },
+   {
+    "en": "Yours",
+    "pt": "Seus",
+    "n": 1
+   },
+   {
     "en": "Name",
     "pt": "Nome",
+    "n": 1
+   },
+   {
+    "en": "Created",
+    "pt": "Criado",
+    "n": 2
+   },
+   {
+    "en": "Last edited",
+    "pt": "Última edição",
+    "n": 2
+   },
+   {
+    "en": "No matching agents in the loaded results.",
+    "pt": "Nenhum agente correspondente nos resultados carregados.",
+    "n": 1
+   },
+   {
+    "en": "No custom agents yet. Create an agent to keep it available for new sessions.",
+    "pt": "Nenhum agente personalizado ainda. Crie um agente para mantê-lo disponível em novas sessões.",
+    "n": 1
+   },
+   {
+    "en": "Could not load agents.",
+    "pt": "Não foi possível carregar os agentes.",
     "n": 1
    },
    {
@@ -4345,9 +5485,59 @@
     "n": 2
    },
    {
+    "en": "Version",
+    "pt": "Versão",
+    "n": 1
+   },
+   {
+    "en": "Skills",
+    "pt": "Skills",
+    "n": 1
+   },
+   {
+    "en": "No skills listed.",
+    "pt": "Nenhuma skill listada.",
+    "n": 1
+   },
+   {
+    "en": "Server-provided agents are read-only.",
+    "pt": "Os agentes fornecidos pelo servidor são somente leitura.",
+    "n": 1
+   },
+   {
+    "en": "This removes the agent from your collection. This cannot be undone.",
+    "pt": "Isto remove o agente da sua coleção. Não é possível desfazer.",
+    "n": 1
+   },
+   {
+    "en": "Remove anyway",
+    "pt": "Remover mesmo assim",
+    "n": 1
+   },
+   {
+    "en": "Search shortcuts by name or keys",
+    "pt": "Buscar atalhos por nome ou teclas",
+    "n": 1
+   },
+   {
+    "en": "No shortcuts match “",
+    "pt": "Nenhum atalho corresponde a “",
+    "n": 1
+   },
+   {
     "en": "Agents",
     "pt": "Agentes",
     "n": 2
+   },
+   {
+    "en": "No agents available on this server yet.",
+    "pt": "Nenhum agente disponível neste servidor ainda.",
+    "n": 1
+   },
+   {
+    "en": "Show in agent pickers",
+    "pt": "Mostrar nos seletores de agente",
+    "n": 1
    },
    {
     "en": "Edit",
@@ -4355,8 +5545,68 @@
     "n": 1
    },
    {
+    "en": "Filter harnesses and agents",
+    "pt": "Filtrar harnesses e agentes",
+    "n": 1
+   },
+   {
+    "en": "Filter harnesses and agents…",
+    "pt": "Filtrar harnesses e agentes…",
+    "n": 1
+   },
+   {
+    "en": "No entries match.",
+    "pt": "Nenhuma entrada corresponde.",
+    "n": 1
+   },
+   {
+    "en": "Show all",
+    "pt": "Mostrar todos",
+    "n": 1
+   },
+   {
     "en": "Couldn't save the shortcut.",
     "pt": "Não foi possível salvar o atalho.",
+    "n": 1
+   },
+   {
+    "en": "System-wide",
+    "pt": "Em todo o sistema",
+    "n": 1
+   },
+   {
+    "en": "Couldn't load this setting.",
+    "pt": "Não foi possível carregar esta configuração.",
+    "n": 1
+   },
+   {
+    "en": "Couldn't save this setting. Try again.",
+    "pt": "Não foi possível salvar esta configuração. Tente novamente.",
+    "n": 1
+   },
+   {
+    "en": "Chat",
+    "pt": "Chat",
+    "n": 1
+   },
+   {
+    "en": "Terminal",
+    "pt": "Terminal",
+    "n": 2
+   },
+   {
+    "en": "Collapse",
+    "pt": "Recolher",
+    "n": 1
+   },
+   {
+    "en": "Hide",
+    "pt": "Ocultar",
+    "n": 1
+   },
+   {
+    "en": "Collapsed",
+    "pt": "Recolhido",
     "n": 1
    },
    {
@@ -4380,8 +5630,33 @@
     "n": 1
    },
    {
+    "en": "Follow Databricks, or force light or dark.",
+    "pt": "Seguir o Databricks ou forçar claro ou escuro.",
+    "n": 1
+   },
+   {
+    "en": "Default transcript view",
+    "pt": "Visão padrão da transcrição",
+    "n": 1
+   },
+   {
+    "en": "Workspace panel",
+    "pt": "Painel do workspace",
+    "n": 1
+   },
+   {
+    "en": "Sidebar tabs",
+    "pt": "Abas da barra lateral",
+    "n": 1
+   },
+   {
     "en": "Sidebar preview",
     "pt": "Pré-visualização da barra lateral",
+    "n": 1
+   },
+   {
+    "en": "Default Workspace tab",
+    "pt": "Aba padrão do workspace",
     "n": 1
    },
    {
@@ -4390,8 +5665,123 @@
     "n": 2
    },
    {
+    "en": "Color theme",
+    "pt": "Tema de cores",
+    "n": 1
+   },
+   {
+    "en": "Choose a preset, then tune it across light and dark mode.",
+    "pt": "Escolha uma predefinição e ajuste-a nos modos claro e escuro.",
+    "n": 1
+   },
+   {
+    "en": "Theme palette",
+    "pt": "Paleta do tema",
+    "n": 1
+   },
+   {
+    "en": "Accent",
+    "pt": "Destaque",
+    "n": 1
+   },
+   {
+    "en": "Background tint",
+    "pt": "Tom do fundo",
+    "n": 1
+   },
+   {
+    "en": "Contrast",
+    "pt": "Contraste",
+    "n": 1
+   },
+   {
+    "en": "Separates text, borders, and surfaces.",
+    "pt": "Separa texto, bordas e superfícies.",
+    "n": 1
+   },
+   {
+    "en": "Translucent sidebars",
+    "pt": "Barras laterais translúcidas",
+    "n": 1
+   },
+   {
+    "en": "Show the canvas through the conversation and Workspace sidebars.",
+    "pt": "Mostra o canvas através da conversa e das barras laterais do workspace.",
+    "n": 1
+   },
+   {
+    "en": "Messages from other sessions",
+    "pt": "Mensagens de outras sessões",
+    "n": 1
+   },
+   {
+    "en": "In the sidebar",
+    "pt": "Na barra lateral",
+    "n": 1
+   },
+   {
+    "en": "In the session title",
+    "pt": "No título da sessão",
+    "n": 1
+   },
+   {
+    "en": "Import failed.",
+    "pt": "Falha na importação.",
+    "n": 1
+   },
+   {
     "en": "Appearance",
     "pt": "Aparência",
+    "n": 1
+   },
+   {
+    "en": "Choose how Omnigent looks on this device.",
+    "pt": "Escolha a aparência do Omnigent neste dispositivo.",
+    "n": 1
+   },
+   {
+    "en": "Theme",
+    "pt": "Tema",
+    "n": 1
+   },
+   {
+    "en": "Chat defaults",
+    "pt": "Padrões do chat",
+    "n": 1
+   },
+   {
+    "en": "Sidebar",
+    "pt": "Barra lateral",
+    "n": 1
+   },
+   {
+    "en": "Interface typography",
+    "pt": "Tipografia da interface",
+    "n": 1
+   },
+   {
+    "en": "Code typography",
+    "pt": "Tipografia do código",
+    "n": 1
+   },
+   {
+    "en": "Settings data",
+    "pt": "Dados das configurações",
+    "n": 1
+   },
+   {
+    "en": "Export",
+    "pt": "Exportar",
+    "n": 1
+   },
+   {
+    "en": "Reset to defaults",
+    "pt": "Restaurar padrões",
+    "n": 1
+   },
+   {
+    "en": "Reset appearance?",
+    "pt": "Restaurar a aparência?",
     "n": 1
    },
    {
@@ -4430,6 +5820,16 @@
     "n": 1
    },
    {
+    "en": "Configure general Omnigent behavior.",
+    "pt": "Configure o comportamento geral do Omnigent.",
+    "n": 1
+   },
+   {
+    "en": "Composer",
+    "pt": "Campo de mensagem",
+    "n": 1
+   },
+   {
     "en": "Projects",
     "pt": "Projetos",
     "n": 1
@@ -4437,6 +5837,11 @@
    {
     "en": "Sessions",
     "pt": "Sessões",
+    "n": 1
+   },
+   {
+    "en": "Keyboard shortcuts",
+    "pt": "Atalhos de teclado",
     "n": 1
    },
    {
@@ -4452,6 +5857,11 @@
    {
     "en": "Done",
     "pt": "Concluído",
+    "n": 1
+   },
+   {
+    "en": "Import sessions",
+    "pt": "Importar sessões",
     "n": 1
    },
    {
@@ -4780,6 +6190,21 @@
     "n": 1
    },
    {
+    "en": "No host selected",
+    "pt": "Nenhum host selecionado",
+    "n": 2
+   },
+   {
+    "en": "Approval",
+    "pt": "Aprovação",
+    "n": 1
+   },
+   {
+    "en": "Mode",
+    "pt": "Modo",
+    "n": 1
+   },
+   {
     "en": "Effort",
     "pt": "Esforço",
     "n": 2
@@ -4787,6 +6212,16 @@
    {
     "en": "Default",
     "pt": "Padrão",
+    "n": 1
+   },
+   {
+    "en": "No hosts connected yet. Connect one from your terminal:",
+    "pt": "Nenhum host conectado ainda. Conecte um pelo terminal:",
+    "n": 1
+   },
+   {
+    "en": "Enter an absolute path, like /home/you/project or ~/project.",
+    "pt": "Informe um caminho absoluto, como /home/voce/projeto ou ~/projeto.",
     "n": 1
    },
    {
@@ -5050,6 +6485,11 @@
     "n": 2
    },
    {
+    "en": "Run now",
+    "pt": "Executar agora",
+    "n": 2
+   },
+   {
     "en": "Resume automation",
     "pt": "Retomar automação",
     "n": 2
@@ -5067,6 +6507,11 @@
    {
     "en": "Additional instructions",
     "pt": "Instruções adicionais",
+    "n": 1
+   },
+   {
+    "en": "Agent",
+    "pt": "Agente",
     "n": 1
    },
    {
@@ -5122,6 +6567,11 @@
    {
     "en": "Failed",
     "pt": "Falhou",
+    "n": 1
+   },
+   {
+    "en": "Unread",
+    "pt": "Não lidas",
     "n": 1
    }
   ],
@@ -5584,6 +7034,11 @@
    {
     "en": "Harness",
     "pt": "Harness",
+    "n": 1
+   },
+   {
+    "en": "No sessions",
+    "pt": "Nenhuma sessão",
     "n": 1
    },
    {
@@ -6236,6 +7691,11 @@
     "n": 1
    },
    {
+    "en": "Terminal",
+    "pt": "Terminal",
+    "n": 1
+   },
+   {
     "en": "Resume session",
     "pt": "Retomar sessão",
     "n": 1
@@ -6809,6 +8269,16 @@
     "n": 1
    },
    {
+    "en": "Working directory",
+    "pt": "Diretório de trabalho",
+    "n": 1
+   },
+   {
+    "en": "Select a host to choose a directory.",
+    "pt": "Selecione um host para escolher um diretório.",
+    "n": 1
+   },
+   {
     "en": "Open sidebar",
     "pt": "Abrir barra lateral",
     "n": 1
@@ -6924,6 +8394,11 @@
     "n": 3
    },
    {
+    "en": "Last edited",
+    "pt": "Última edição",
+    "n": 1
+   },
+   {
     "en": "Loading…",
     "pt": "Carregando…",
     "n": 3
@@ -6981,6 +8456,11 @@
    {
     "en": "Save",
     "pt": "Salvar",
+    "n": 1
+   },
+   {
+    "en": "Agent",
+    "pt": "Agente",
     "n": 1
    },
    {
@@ -7335,6 +8815,11 @@
    {
     "en": "Other",
     "pt": "Outro",
+    "n": 1
+   },
+   {
+    "en": "Terminal",
+    "pt": "Terminal",
     "n": 1
    },
    {
@@ -7787,6 +9272,11 @@
     "en": "Couldn't cancel the saved first message. Try Stop again.",
     "pt": "Não foi possível cancelar a primeira mensagem salva. Tente Parar novamente.",
     "n": 1
+   },
+   {
+    "en": "Compact is disabled while a chat is in progress",
+    "pt": "Compactar fica desativado enquanto um chat está em andamento",
+    "n": 2
    }
   ],
   "claudePermissionMode-7X8xQg9s.js": [
@@ -7951,8 +9441,33 @@
     "n": 1
    },
    {
+    "en": "Keyboard shortcuts",
+    "pt": "Atalhos de teclado",
+    "n": 1
+   },
+   {
+    "en": "Import sessions",
+    "pt": "Importar sessões",
+    "n": 1
+   },
+   {
+    "en": "Customize",
+    "pt": "Personalizar",
+    "n": 1
+   },
+   {
+    "en": "Custom agents",
+    "pt": "Agentes personalizados",
+    "n": 2
+   },
+   {
     "en": "Members",
     "pt": "Membros",
+    "n": 1
+   },
+   {
+    "en": "Policies",
+    "pt": "Políticas",
     "n": 1
    },
    {
@@ -7966,6 +9481,11 @@
     "n": 1
    },
    {
+    "en": "Archived sessions",
+    "pt": "Sessões arquivadas",
+    "n": 1
+   },
+   {
     "en": "Back",
     "pt": "Voltar",
     "n": 1
@@ -7973,6 +9493,11 @@
    {
     "en": "Close sidebar",
     "pt": "Fechar barra lateral",
+    "n": 1
+   },
+   {
+    "en": "Signed in",
+    "pt": "Conectado",
     "n": 1
    },
    {
@@ -8011,8 +9536,63 @@
     "n": 2
    },
    {
+    "en": "Server name",
+    "pt": "Nome do servidor",
+    "n": 1
+   },
+   {
+    "en": "Remove server",
+    "pt": "Remover servidor",
+    "n": 2
+   },
+   {
+    "en": "Environment variables",
+    "pt": "Variáveis de ambiente",
+    "n": 1
+   },
+   {
     "en": "Server URL",
     "pt": "URL do servidor",
+    "n": 1
+   },
+   {
+    "en": "Agent configuration",
+    "pt": "Configuração do agente",
+    "n": 1
+   },
+   {
+    "en": "Reload latest",
+    "pt": "Recarregar o mais recente",
+    "n": 1
+   },
+   {
+    "en": "Remove anyway",
+    "pt": "Remover mesmo assim",
+    "n": 1
+   },
+   {
+    "en": "Undo removal",
+    "pt": "Desfazer remoção",
+    "n": 1
+   },
+   {
+    "en": "Add argument",
+    "pt": "Adicionar argumento",
+    "n": 1
+   },
+   {
+    "en": "Add header",
+    "pt": "Adicionar cabeçalho",
+    "n": 1
+   },
+   {
+    "en": "Add variable",
+    "pt": "Adicionar variável",
+    "n": 1
+   },
+   {
+    "en": "Remove credential",
+    "pt": "Remover credencial",
     "n": 1
    }
   ],
@@ -8403,6 +9983,13 @@
     "n": 1
    }
   ],
+  "gitGraphDiagram-DS77QQ5N-hZOTjl5y.js": [
+   {
+    "en": "Branch",
+    "pt": "Branch",
+    "n": 1
+   }
+  ],
   "host-DUHtUPA2.js": [
    {
     "en": "Failed to fetch",
@@ -8424,6 +10011,56 @@
     "n": 1
    },
    {
+    "en": "Collapse command",
+    "pt": "Recolher comando",
+    "n": 1
+   },
+   {
+    "en": "Expand command",
+    "pt": "Expandir comando",
+    "n": 1
+   },
+   {
+    "en": "Agent working — ${u} still running",
+    "pt": "Agente trabalhando — ${u} ainda em execução",
+    "n": 1
+   },
+   {
+    "en": "Running",
+    "pt": "Em execução",
+    "n": 2
+   },
+   {
+    "en": "Not found.",
+    "pt": "Não encontrado.",
+    "n": 1
+   },
+   {
+    "en": "Not Found",
+    "pt": "Não encontrado",
+    "n": 1
+   },
+   {
+    "en": "Disk almost full",
+    "pt": "Disco quase cheio",
+    "n": 1
+   },
+   {
+    "en": "Disk space is low",
+    "pt": "Pouco espaço em disco",
+    "n": 1
+   },
+   {
+    "en": "Launching sandbox",
+    "pt": "Iniciando sandbox",
+    "n": 1
+   },
+   {
+    "en": "No host bound",
+    "pt": "Nenhum host vinculado",
+    "n": 2
+   },
+   {
     "en": "Host",
     "pt": "Host",
     "n": 6
@@ -8434,9 +10071,34 @@
     "n": 3
    },
    {
+    "en": "Disk",
+    "pt": "Disco",
+    "n": 1
+   },
+   {
+    "en": "Reconnect host",
+    "pt": "Reconectar host",
+    "n": 2
+   },
+   {
+    "en": "Switch host…",
+    "pt": "Trocar de host…",
+    "n": 2
+   },
+   {
+    "en": "This session has no host binding.",
+    "pt": "Esta sessão não tem host vinculado.",
+    "n": 1
+   },
+   {
     "en": "Switch host",
     "pt": "Trocar de host",
     "n": 3
+   },
+   {
+    "en": "Choose a model for this session",
+    "pt": "Escolha um modelo para esta sessão",
+    "n": 1
    },
    {
     "en": "Default",
@@ -8444,8 +10106,208 @@
     "n": 2
    },
    {
+    "en": "Resets to the agent's model",
+    "pt": "Volta ao modelo do agente",
+    "n": 1
+   },
+   {
+    "en": "No branch",
+    "pt": "Sem branch",
+    "n": 1
+   },
+   {
+    "en": "No workspace",
+    "pt": "Sem workspace",
+    "n": 1
+   },
+   {
+    "en": "Working directory: ${e}",
+    "pt": "Diretório de trabalho: ${e}",
+    "n": 2
+   },
+   {
+    "en": "No working directory bound",
+    "pt": "Nenhum diretório de trabalho vinculado",
+    "n": 1
+   },
+   {
+    "en": "Working directory: Not selected",
+    "pt": "Diretório de trabalho: não selecionado",
+    "n": 1
+   },
+   {
+    "en": "Open ${t} in a new tab",
+    "pt": "Abrir ${t} em uma nova aba",
+    "n": 1
+   },
+   {
+    "en": "Checking PR…",
+    "pt": "Verificando PR…",
+    "n": 1
+   },
+   {
+    "en": "View these PRs in the Pull Requests tab",
+    "pt": "Ver estes PRs na aba Pull Requests",
+    "n": 1
+   },
+   {
+    "en": "View this PR in the Pull Requests tab",
+    "pt": "Ver este PR na aba Pull Requests",
+    "n": 1
+   },
+   {
     "en": "Pull requests",
     "pt": "Pull requests",
+    "n": 1
+   },
+   {
+    "en": "Pull requests by status",
+    "pt": "Pull requests por status",
+    "n": 1
+   },
+   {
+    "en": "Session links",
+    "pt": "Links da sessão",
+    "n": 3
+   },
+   {
+    "en": "Enter a web address, like localhost:3000 or example.com/dashboard.",
+    "pt": "Informe um endereço web, como localhost:3000 ou example.com/dashboard.",
+    "n": 1
+   },
+   {
+    "en": "Paste a link to pin",
+    "pt": "Cole um link para fixar",
+    "n": 1
+   },
+   {
+    "en": "Link to pin",
+    "pt": "Link para fixar",
+    "n": 1
+   },
+   {
+    "en": "Pin",
+    "pt": "Fixar",
+    "n": 1
+   },
+   {
+    "en": "Nothing pinned yet. Pin a link from a message or paste an address above.",
+    "pt": "Nada fixado ainda. Fixe um link de uma mensagem ou cole um endereço acima.",
+    "n": 1
+   },
+   {
+    "en": "Pinned links",
+    "pt": "Links fixados",
+    "n": 1
+   },
+   {
+    "en": "Unpin ${t.label}",
+    "pt": "Desafixar ${t.label}",
+    "n": 2
+   },
+   {
+    "en": "Not measured",
+    "pt": "Não medido",
+    "n": 2
+   },
+   {
+    "en": "In workspace",
+    "pt": "No workspace",
+    "n": 1
+   },
+   {
+    "en": "Size only",
+    "pt": "Apenas tamanho",
+    "n": 1
+   },
+   {
+    "en": "Hide attachments",
+    "pt": "Ocultar anexos",
+    "n": 1
+   },
+   {
+    "en": "Skill listing",
+    "pt": "Lista de skills",
+    "n": 1
+   },
+   {
+    "en": "Skill listing (${e.count})",
+    "pt": "Lista de skills (${e.count})",
+    "n": 1
+   },
+   {
+    "en": "Attachments (${e.count})",
+    "pt": "Anexos (${e.count})",
+    "n": 1
+   },
+   {
+    "en": "Estimating what fills the window…",
+    "pt": "Estimando o que ocupa a janela…",
+    "n": 1
+   },
+   {
+    "en": "What fills the context window",
+    "pt": "O que ocupa a janela de contexto",
+    "n": 1
+   },
+   {
+    "en": "Context usage",
+    "pt": "Uso de contexto",
+    "n": 1
+   },
+   {
+    "en": "Close context usage",
+    "pt": "Fechar uso de contexto",
+    "n": 1
+   },
+   {
+    "en": "Could not load prompts",
+    "pt": "Não foi possível carregar os prompts",
+    "n": 1
+   },
+   {
+    "en": "Rewind conversation",
+    "pt": "Voltar a conversa",
+    "n": 1
+   },
+   {
+    "en": "Choose a prompt. The conversation continues in a new chat from just before it, with the prompt ready to edit.",
+    "pt": "Escolha um prompt. A conversa continua em um novo chat a partir de logo antes dele, com o prompt pronto para editar.",
+    "n": 1
+   },
+   {
+    "en": "Rewind to a prompt",
+    "pt": "Voltar a um prompt",
+    "n": 1
+   },
+   {
+    "en": "Rewind to a prompt…",
+    "pt": "Voltar a um prompt…",
+    "n": 1
+   },
+   {
+    "en": "Loading prompts…",
+    "pt": "Carregando prompts…",
+    "n": 1
+   },
+   {
+    "en": "No prompts to rewind to",
+    "pt": "Nenhum prompt para voltar",
+    "n": 1
+   },
+   {
+    "en": "Continue from just before",
+    "pt": "Continuar a partir de logo antes",
+    "n": 1
+   },
+   {
+    "en": "Loading older prompts…",
+    "pt": "Carregando prompts mais antigos…",
+    "n": 1
+   },
+   {
+    "en": "Load older prompts",
+    "pt": "Carregar prompts mais antigos",
     "n": 1
    },
    {
@@ -8454,9 +10316,54 @@
     "n": 1
    },
    {
+    "en": "Clone session",
+    "pt": "Clonar sessão",
+    "n": 1
+   },
+   {
     "en": "Clone",
     "pt": "Clonar",
     "n": 2
+   },
+   {
+    "en": "Retry reconnect",
+    "pt": "Tentar reconectar",
+    "n": 1
+   },
+   {
+    "en": "Can't bring that machine back? Move the session to another one instead.",
+    "pt": "Não consegue recuperar essa máquina? Mova a sessão para outra.",
+    "n": 1
+   },
+   {
+    "en": "Couldn't start the sandbox. Try again.",
+    "pt": "Não foi possível iniciar o sandbox. Tente novamente.",
+    "n": 1
+   },
+   {
+    "en": "Couldn't start the session. Try again.",
+    "pt": "Não foi possível iniciar a sessão. Tente novamente.",
+    "n": 1
+   },
+   {
+    "en": "Resume this session",
+    "pt": "Retomar esta sessão",
+    "n": 1
+   },
+   {
+    "en": "Resume on a machine",
+    "pt": "Retomar em uma máquina",
+    "n": 1
+   },
+   {
+    "en": "Loading the original session's directory…",
+    "pt": "Carregando o diretório da sessão original…",
+    "n": 1
+   },
+   {
+    "en": "Loading your machines…",
+    "pt": "Carregando suas máquinas…",
+    "n": 1
    },
    {
     "en": "Select a host",
@@ -8464,9 +10371,79 @@
     "n": 1
    },
    {
+    "en": "Working directory",
+    "pt": "Diretório de trabalho",
+    "n": 4
+   },
+   {
+    "en": "Select a host to choose a directory.",
+    "pt": "Selecione um host para escolher um diretório.",
+    "n": 1
+   },
+   {
+    "en": "Git worktree (optional)",
+    "pt": "Worktree do git (opcional)",
+    "n": 1
+   },
+   {
+    "en": "Base branch (defaults to the current branch)",
+    "pt": "Branch base (padrão: a branch atual)",
+    "n": 1
+   },
+   {
+    "en": "Start in sandbox",
+    "pt": "Iniciar no sandbox",
+    "n": 1
+   },
+   {
+    "en": "Goal condition cannot be empty.",
+    "pt": "A condição do objetivo não pode ficar vazia.",
+    "n": 1
+   },
+   {
     "en": "Goal",
     "pt": "Objetivo",
     "n": 2
+   },
+   {
+    "en": "Completion condition",
+    "pt": "Condição de conclusão",
+    "n": 1
+   },
+   {
+    "en": "All tests pass and the implementation is complete",
+    "pt": "Todos os testes passam e a implementação está completa",
+    "n": 1
+   },
+   {
+    "en": "Start goal",
+    "pt": "Iniciar objetivo",
+    "n": 1
+   },
+   {
+    "en": "Loading goal",
+    "pt": "Carregando objetivo",
+    "n": 1
+   },
+   {
+    "en": "No goal set.",
+    "pt": "Nenhum objetivo definido.",
+    "n": 1
+   },
+   {
+    "en": "Objective",
+    "pt": "Objetivo",
+    "n": 1
+   },
+   {
+    "en": "Mode",
+    "pt": "Modo",
+    "n": 2
+   },
+   {
+    "en": "Goal mode",
+    "pt": "Modo objetivo",
+    "n": 1
    },
    {
     "en": "Keep current",
@@ -8484,6 +10461,91 @@
     "n": 2
    },
    {
+    "en": "Token budget",
+    "pt": "Orçamento de tokens",
+    "n": 1
+   },
+   {
+    "en": "Optional",
+    "pt": "Opcional",
+    "n": 2
+   },
+   {
+    "en": "Delete goal",
+    "pt": "Excluir objetivo",
+    "n": 1
+   },
+   {
+    "en": "Resume",
+    "pt": "Retomar",
+    "n": 2
+   },
+   {
+    "en": "Update goal",
+    "pt": "Atualizar objetivo",
+    "n": 1
+   },
+   {
+    "en": "Set goal",
+    "pt": "Definir objetivo",
+    "n": 1
+   },
+   {
+    "en": "Could not read goal",
+    "pt": "Não foi possível ler o objetivo",
+    "n": 2
+   },
+   {
+    "en": "Goal objective cannot be empty.",
+    "pt": "O objetivo não pode ficar vazio.",
+    "n": 1
+   },
+   {
+    "en": "Could not set goal",
+    "pt": "Não foi possível definir o objetivo",
+    "n": 1
+   },
+   {
+    "en": "Could not clear goal",
+    "pt": "Não foi possível limpar o objetivo",
+    "n": 1
+   },
+   {
+    "en": "Goal is unavailable for this session.",
+    "pt": "O objetivo não está disponível para esta sessão.",
+    "n": 1
+   },
+   {
+    "en": "Save as workflow",
+    "pt": "Salvar como fluxo de trabalho",
+    "n": 1
+   },
+   {
+    "en": "Triage flaky tests",
+    "pt": "Triar testes instáveis",
+    "n": 1
+   },
+   {
+    "en": "Save workflow",
+    "pt": "Salvar fluxo de trabalho",
+    "n": 1
+   },
+   {
+    "en": "Thinking Level",
+    "pt": "Nível de raciocínio",
+    "n": 1
+   },
+   {
+    "en": "Reasoning Effort",
+    "pt": "Esforço de raciocínio",
+    "n": 1
+   },
+   {
+    "en": "Picks the model for each turn",
+    "pt": "Escolhe o modelo para cada turno",
+    "n": 1
+   },
+   {
     "en": "Remove",
     "pt": "Remover",
     "n": 4
@@ -8496,6 +10558,36 @@
    {
     "en": "Output",
     "pt": "Saída",
+    "n": 1
+   },
+   {
+    "en": "Cache read",
+    "pt": "Leitura de cache",
+    "n": 1
+   },
+   {
+    "en": "Cache write",
+    "pt": "Escrita de cache",
+    "n": 1
+   },
+   {
+    "en": "Total",
+    "pt": "Total",
+    "n": 1
+   },
+   {
+    "en": "Token usage",
+    "pt": "Uso de tokens",
+    "n": 1
+   },
+   {
+    "en": "Add Policy",
+    "pt": "Adicionar política",
+    "n": 1
+   },
+   {
+    "en": "Choose a policy to apply to this session.",
+    "pt": "Escolha uma política para aplicar a esta sessão.",
     "n": 1
    },
    {
@@ -8524,6 +10616,91 @@
     "n": 1
    },
    {
+    "en": "Command is required.",
+    "pt": "O comando é obrigatório.",
+    "n": 1
+   },
+   {
+    "en": "Manage MCP Servers",
+    "pt": "Gerenciar servidores MCP",
+    "n": 1
+   },
+   {
+    "en": "Enable tools for this session. Account connections are shared across your sandboxes.",
+    "pt": "Ative ferramentas para esta sessão. As conexões de conta são compartilhadas entre seus sandboxes.",
+    "n": 1
+   },
+   {
+    "en": "Add, edit, or remove MCP servers for this session.",
+    "pt": "Adicione, edite ou remova servidores MCP desta sessão.",
+    "n": 1
+   },
+   {
+    "en": "Restart the session to apply your changes.",
+    "pt": "Reinicie a sessão para aplicar as alterações.",
+    "n": 1
+   },
+   {
+    "en": "Hide custom MCP servers",
+    "pt": "Ocultar servidores MCP personalizados",
+    "n": 1
+   },
+   {
+    "en": "Advanced: custom MCP servers",
+    "pt": "Avançado: servidores MCP personalizados",
+    "n": 1
+   },
+   {
+    "en": "Servers",
+    "pt": "Servidores",
+    "n": 1
+   },
+   {
+    "en": "Edit ${e.name}",
+    "pt": "Editar ${e.name}",
+    "n": 1
+   },
+   {
+    "en": "Delete ${e.name}",
+    "pt": "Excluir ${e.name}",
+    "n": 1
+   },
+   {
+    "en": "No MCP servers",
+    "pt": "Nenhum servidor MCP",
+    "n": 2
+   },
+   {
+    "en": "New server",
+    "pt": "Novo servidor",
+    "n": 1
+   },
+   {
+    "en": "Edit Server",
+    "pt": "Editar servidor",
+    "n": 1
+   },
+   {
+    "en": "New Server",
+    "pt": "Novo servidor",
+    "n": 1
+   },
+   {
+    "en": "Headers",
+    "pt": "Cabeçalhos",
+    "n": 1
+   },
+   {
+    "en": "Add header",
+    "pt": "Adicionar cabeçalho",
+    "n": 1
+   },
+   {
+    "en": "Remove header",
+    "pt": "Remover cabeçalho",
+    "n": 1
+   },
+   {
     "en": "Clear",
     "pt": "Limpar",
     "n": 2
@@ -8534,9 +10711,39 @@
     "n": 5
    },
    {
+    "en": "Tools",
+    "pt": "Ferramentas",
+    "n": 1
+   },
+   {
+    "en": "Manage MCP servers",
+    "pt": "Gerenciar servidores MCP",
+    "n": 2
+   },
+   {
+    "en": "Restart to apply changes",
+    "pt": "Reinicie para aplicar as alterações",
+    "n": 1
+   },
+   {
+    "en": "Policies",
+    "pt": "Políticas",
+    "n": 1
+   },
+   {
     "en": "Add policy",
     "pt": "Adicionar política",
     "n": 3
+   },
+   {
+    "en": "No policies added",
+    "pt": "Nenhuma política adicionada",
+    "n": 1
+   },
+   {
+    "en": "Failed to copy session ID",
+    "pt": "Falha ao copiar o ID da sessão",
+    "n": 1
    },
    {
     "en": "Owner",
@@ -8549,13 +10756,73 @@
     "n": 3
    },
    {
+    "en": "Copied session ID",
+    "pt": "ID da sessão copiado",
+    "n": 1
+   },
+   {
+    "en": "Copy session ID",
+    "pt": "Copiar ID da sessão",
+    "n": 1
+   },
+   {
+    "en": "Session cost",
+    "pt": "Custo da sessão",
+    "n": 2
+   },
+   {
+    "en": "Agent tools and policies",
+    "pt": "Ferramentas e políticas do agente",
+    "n": 2
+   },
+   {
+    "en": "Agent tools & policies",
+    "pt": "Ferramentas e políticas do agente",
+    "n": 1
+   },
+   {
+    "en": "Loading model…",
+    "pt": "Carregando modelo…",
+    "n": 1
+   },
+   {
+    "en": "Model name unavailable",
+    "pt": "Nome do modelo indisponível",
+    "n": 1
+   },
+   {
+    "en": "No usable models are available for this session.",
+    "pt": "Nenhum modelo utilizável disponível para esta sessão.",
+    "n": 1
+   },
+   {
+    "en": "Starting the session to switch models…",
+    "pt": "Iniciando a sessão para trocar de modelo…",
+    "n": 1
+   },
+   {
     "en": "Smart Routing",
     "pt": "Roteamento inteligente",
     "n": 1
    },
    {
+    "en": "Applies after 2 seconds · Enter to apply · Esc to cancel",
+    "pt": "Aplica após 2 segundos · Enter para aplicar · Esc para cancelar",
+    "n": 1
+   },
+   {
+    "en": "Configure session",
+    "pt": "Configurar sessão",
+    "n": 1
+   },
+   {
     "en": "Open model picker",
     "pt": "Abrir seletor de modelo",
+    "n": 1
+   },
+   {
+    "en": "The model can't change right now",
+    "pt": "O modelo não pode ser alterado agora",
     "n": 1
    },
    {
@@ -8569,14 +10836,54 @@
     "n": 3
    },
    {
+    "en": "You have Omnigent open across a lot of browser tabs. If you experience any slowness, please close a few tabs.",
+    "pt": "Você tem o Omnigent aberto em muitas abas do navegador. Se notar lentidão, feche algumas abas.",
+    "n": 1
+   },
+   {
     "en": "Dismiss",
     "pt": "Dispensar",
     "n": 2
    },
    {
+    "en": "Waiting for you:",
+    "pt": "Aguardando você:",
+    "n": 1
+   },
+   {
     "en": "Tasks",
     "pt": "Tarefas",
     "n": 3
+   },
+   {
+    "en": "Copy latest response",
+    "pt": "Copiar a última resposta",
+    "n": 1
+   },
+   {
+    "en": "Copy link to latest response",
+    "pt": "Copiar link da última resposta",
+    "n": 1
+   },
+   {
+    "en": "Fork from latest response…",
+    "pt": "Bifurcar a partir da última resposta…",
+    "n": 1
+   },
+   {
+    "en": "Copy latest prompt",
+    "pt": "Copiar o último prompt",
+    "n": 1
+   },
+   {
+    "en": "Copy link to latest prompt",
+    "pt": "Copiar link do último prompt",
+    "n": 1
+   },
+   {
+    "en": "Failed to copy from ⌘K",
+    "pt": "Falha ao copiar a partir do ⌘K",
+    "n": 1
    },
    {
     "en": "Link copied",
@@ -8594,13 +10901,243 @@
     "n": 1
    },
    {
+    "en": "What should we work on?",
+    "pt": "No que vamos trabalhar?",
+    "n": 1
+   },
+   {
+    "en": "Send a message to get started.",
+    "pt": "Envie uma mensagem para começar.",
+    "n": 1
+   },
+   {
+    "en": "Couldn't run in background",
+    "pt": "Não foi possível executar em segundo plano",
+    "n": 1
+   },
+   {
+    "en": "Starting the session…",
+    "pt": "Iniciando a sessão…",
+    "n": 1
+   },
+   {
+    "en": "Couldn't open a new session in this project. Please try again.",
+    "pt": "Não foi possível abrir uma nova sessão neste projeto. Tente novamente.",
+    "n": 1
+   },
+   {
+    "en": "Loading conversation…",
+    "pt": "Carregando conversa…",
+    "n": 1
+   },
+   {
+    "en": "Conversation not found",
+    "pt": "Conversa não encontrada",
+    "n": 1
+   },
+   {
+    "en": "Couldn't load this conversation",
+    "pt": "Não foi possível carregar esta conversa",
+    "n": 1
+   },
+   {
     "en": "Try again",
     "pt": "Tentar novamente",
     "n": 17
    },
    {
+    "en": "Start a new chat",
+    "pt": "Iniciar um novo chat",
+    "n": 1
+   },
+   {
+    "en": "Chatting with sub-agent",
+    "pt": "Conversando com o subagente",
+    "n": 1
+   },
+   {
+    "en": "Send a message…",
+    "pt": "Envie uma mensagem…",
+    "n": 1
+   },
+   {
+    "en": "Host MCP servers unavailable: this session has no known host.",
+    "pt": "Servidores MCP do host indisponíveis: esta sessão não tem host conhecido.",
+    "n": 1
+   },
+   {
+    "en": "Loading MCP servers…",
+    "pt": "Carregando servidores MCP…",
+    "n": 1
+   },
+   {
+    "en": "Couldn’t load MCP servers from this session’s host.",
+    "pt": "Não foi possível carregar os servidores MCP do host desta sessão.",
+    "n": 1
+   },
+   {
+    "en": "Unable to change permissions",
+    "pt": "Não foi possível alterar as permissões",
+    "n": 2
+   },
+   {
+    "en": "Session offline — draft now, reconnect from the host menu to send",
+    "pt": "Sessão offline — escreva o rascunho agora e reconecte pelo menu do host para enviar",
+    "n": 1
+   },
+   {
+    "en": "Session offline — draft now, reconnect below to send",
+    "pt": "Sessão offline — escreva o rascunho agora e reconecte abaixo para enviar",
+    "n": 1
+   },
+   {
+    "en": "Clear failed",
+    "pt": "Falha ao limpar",
+    "n": 1
+   },
+   {
+    "en": "Compact is disabled while a chat is in progress",
+    "pt": "Compactar fica desativado enquanto um chat está em andamento",
+    "n": 1
+   },
+   {
+    "en": "Compact failed",
+    "pt": "Falha ao compactar",
+    "n": 1
+   },
+   {
+    "en": "Failed to set effort",
+    "pt": "Falha ao definir o esforço",
+    "n": 1
+   },
+   {
+    "en": "Failed to set model",
+    "pt": "Falha ao definir o modelo",
+    "n": 1
+   },
+   {
+    "en": "No loop is running in this session.",
+    "pt": "Nenhum loop em execução nesta sessão.",
+    "n": 1
+   },
+   {
+    "en": "Loop stopped.",
+    "pt": "Loop interrompido.",
+    "n": 1
+   },
+   {
+    "en": "Loop failed",
+    "pt": "Falha no loop",
+    "n": 1
+   },
+   {
+    "en": "No usage data yet — send a message first.",
+    "pt": "Ainda sem dados de uso — envie uma mensagem primeiro.",
+    "n": 1
+   },
+   {
+    "en": "The permission mode can't be changed right now",
+    "pt": "O modo de permissão não pode ser alterado agora",
+    "n": 1
+   },
+   {
+    "en": "Only the session owner can change the permission mode",
+    "pt": "Somente o proprietário da sessão pode alterar o modo de permissão",
+    "n": 3
+   },
+   {
+    "en": "Couldn’t check MCP service connections.",
+    "pt": "Não foi possível verificar as conexões dos serviços MCP.",
+    "n": 1
+   },
+   {
+    "en": "Close the side question first.",
+    "pt": "Feche primeiro a pergunta paralela.",
+    "n": 1
+   },
+   {
+    "en": "Answer the agent's question first.",
+    "pt": "Responda primeiro à pergunta do agente.",
+    "n": 1
+   },
+   {
+    "en": "This session can't take messages right now.",
+    "pt": "Esta sessão não pode receber mensagens agora.",
+    "n": 1
+   },
+   {
     "en": "Couldn't reach the session.",
     "pt": "Não foi possível alcançar a sessão.",
+    "n": 1
+   },
+   {
+    "en": "Message the agent",
+    "pt": "Envie uma mensagem ao agente",
+    "n": 1
+   },
+   {
+    "en": "Side chat open — press Esc to close",
+    "pt": "Chat paralelo aberto — pressione Esc para fechar",
+    "n": 1
+   },
+   {
+    "en": "You have read-only access to this session",
+    "pt": "Você tem acesso somente leitura a esta sessão",
+    "n": 1
+   },
+   {
+    "en": "Respond to the pending request above to continue",
+    "pt": "Responda à solicitação pendente acima para continuar",
+    "n": 1
+   },
+   {
+    "en": "Waiting for agents…",
+    "pt": "Aguardando agentes…",
+    "n": 1
+   },
+   {
+    "en": "Send a follow-up (queued) — Esc to stop",
+    "pt": "Enviar um acompanhamento (na fila) — Esc para parar",
+    "n": 1
+   },
+   {
+    "en": "Rewind failed",
+    "pt": "Falha ao voltar a conversa",
+    "n": 1
+   },
+   {
+    "en": "Close side chat",
+    "pt": "Fechar chat paralelo",
+    "n": 1
+   },
+   {
+    "en": "Question:",
+    "pt": "Pergunta:",
+    "n": 1
+   },
+   {
+    "en": "Answer:",
+    "pt": "Resposta:",
+    "n": 1
+   },
+   {
+    "en": "Answer was truncated",
+    "pt": "A resposta foi truncada",
+    "n": 1
+   },
+   {
+    "en": "Press Esc to close",
+    "pt": "Pressione Esc para fechar",
+    "n": 1
+   },
+   {
+    "en": "View or update your goal",
+    "pt": "Ver ou atualizar seu objetivo",
+    "n": 1
+   },
+   {
+    "en": "Set a goal for this session",
+    "pt": "Definir um objetivo para esta sessão",
     "n": 1
    },
    {
@@ -8614,8 +11151,143 @@
     "n": 1
    },
    {
+    "en": "Interrupt",
+    "pt": "Interromper",
+    "n": 1
+   },
+   {
+    "en": "Send",
+    "pt": "Enviar",
+    "n": 1
+   },
+   {
+    "en": "Page not found",
+    "pt": "Página não encontrada",
+    "n": 1
+   },
+   {
+    "en": "The URL you followed doesn't match any route in this app.",
+    "pt": "A URL acessada não corresponde a nenhuma rota deste app.",
+    "n": 1
+   },
+   {
+    "en": "Back to home",
+    "pt": "Voltar ao início",
+    "n": 1
+   },
+   {
     "en": "Loading",
     "pt": "Carregando",
+    "n": 1
+   },
+   {
+    "en": "Unable to load this page",
+    "pt": "Não foi possível carregar esta página",
+    "n": 1
+   },
+   {
+    "en": "Refresh page",
+    "pt": "Atualizar página",
+    "n": 1
+   },
+   {
+    "en": "Canvas pane",
+    "pt": "Painel do canvas",
+    "n": 1
+   },
+   {
+    "en": "Resize canvas and conversation",
+    "pt": "Redimensionar canvas e conversa",
+    "n": 1
+   },
+   {
+    "en": "Canvas conversation",
+    "pt": "Conversa do canvas",
+    "n": 1
+   },
+   {
+    "en": "Save rename",
+    "pt": "Salvar nome",
+    "n": 1
+   },
+   {
+    "en": "Cancel rename",
+    "pt": "Cancelar renomeação",
+    "n": 1
+   },
+   {
+    "en": "No browser open",
+    "pt": "Nenhum navegador aberto",
+    "n": 1
+   },
+   {
+    "en": "Switch between chat and terminal",
+    "pt": "Alternar entre chat e terminal",
+    "n": 2
+   },
+   {
+    "en": "Chat view",
+    "pt": "Visão de chat",
+    "n": 2
+   },
+   {
+    "en": "Terminal is starting up…",
+    "pt": "O terminal está iniciando…",
+    "n": 1
+   },
+   {
+    "en": "Terminal view",
+    "pt": "Visão de terminal",
+    "n": 2
+   },
+   {
+    "en": "Chat",
+    "pt": "Chat",
+    "n": 2
+   },
+   {
+    "en": "Terminal (starting up…)",
+    "pt": "Terminal (iniciando…)",
+    "n": 1
+   },
+   {
+    "en": "Move ${_}",
+    "pt": "Mover ${_}",
+    "n": 1
+   },
+   {
+    "en": "Drag to another cell to swap positions",
+    "pt": "Arraste para outra célula para trocar de posição",
+    "n": 1
+   },
+   {
+    "en": "Open ${_} full screen",
+    "pt": "Abrir ${_} em tela cheia",
+    "n": 1
+   },
+   {
+    "en": "Remove ${_} from grid",
+    "pt": "Remover ${_} da grade",
+    "n": 1
+   },
+   {
+    "en": "Rename grid…",
+    "pt": "Renomear grade…",
+    "n": 1
+   },
+   {
+    "en": "Delete grid",
+    "pt": "Excluir grade",
+    "n": 3
+   },
+   {
+    "en": "Grids",
+    "pt": "Grades",
+    "n": 2
+   },
+   {
+    "en": "Rename grid",
+    "pt": "Renomear grade",
     "n": 1
    },
    {
@@ -8624,8 +11296,133 @@
     "n": 7
    },
    {
+    "en": "Actions for ${t}",
+    "pt": "Ações para ${t}",
+    "n": 1
+   },
+   {
+    "en": "Session grid",
+    "pt": "Grade de sessões",
+    "n": 1
+   },
+   {
+    "en": "Loading grid…",
+    "pt": "Carregando grade…",
+    "n": 1
+   },
+   {
+    "en": "Grid unavailable",
+    "pt": "Grade indisponível",
+    "n": 1
+   },
+   {
     "en": "Reload",
     "pt": "Recarregar",
+    "n": 1
+   },
+   {
+    "en": "Back to sessions",
+    "pt": "Voltar às sessões",
+    "n": 1
+   },
+   {
+    "en": "Linked ${i}",
+    "pt": "${i} vinculado",
+    "n": 1
+   },
+   {
+    "en": "Couldn’t link ${i}",
+    "pt": "Não foi possível vincular ${i}",
+    "n": 1
+   },
+   {
+    "en": "Pull request link",
+    "pt": "Link do pull request",
+    "n": 1
+   },
+   {
+    "en": "Chat pane",
+    "pt": "Painel do chat",
+    "n": 1
+   },
+   {
+    "en": "Marked as read",
+    "pt": "Marcada como lida",
+    "n": 1
+   },
+   {
+    "en": "Marked as unread",
+    "pt": "Marcada como não lida",
+    "n": 1
+   },
+   {
+    "en": "Unmute the session to mark it as unread.",
+    "pt": "Reative o som da sessão para marcá-la como não lida.",
+    "n": 1
+   },
+   {
+    "en": "Open conversations in the Omnigent desktop app?",
+    "pt": "Abrir conversas no app desktop do Omnigent?",
+    "n": 1
+   },
+   {
+    "en": "Your browser will ask to let this site reach apps on this device.",
+    "pt": "Seu navegador pedirá permissão para este site acessar apps neste dispositivo.",
+    "n": 1
+   },
+   {
+    "en": "Links you open in this browser will move to the app when it's running.",
+    "pt": "Os links abertos neste navegador passarão para o app quando ele estiver em execução.",
+    "n": 1
+   },
+   {
+    "en": "Open in app",
+    "pt": "Abrir no app",
+    "n": 1
+   },
+   {
+    "en": "Couldn't open this conversation in the Omnigent desktop app.",
+    "pt": "Não foi possível abrir esta conversa no app desktop do Omnigent.",
+    "n": 1
+   },
+   {
+    "en": "Opening this conversation in the desktop app",
+    "pt": "Abrindo esta conversa no app desktop",
+    "n": 1
+   },
+   {
+    "en": "Nothing happened?",
+    "pt": "Nada aconteceu?",
+    "n": 1
+   },
+   {
+    "en": "Open the desktop app",
+    "pt": "Abrir o app desktop",
+    "n": 1
+   },
+   {
+    "en": "Use the browser instead",
+    "pt": "Usar o navegador",
+    "n": 1
+   },
+   {
+    "en": "Resize sidebar",
+    "pt": "Redimensionar barra lateral",
+    "n": 1
+   },
+   {
+    "en": "Conversation",
+    "pt": "Conversa",
+    "n": 1
+   },
+   {
+    "en": "Project: ${t}",
+    "pt": "Projeto: ${t}",
+    "n": 2
+   },
+   {
+    "en": "Back to parent session",
+    "pt": "Voltar à sessão pai",
     "n": 1
    },
    {
@@ -8644,13 +11441,218 @@
     "n": 3
    },
    {
+    "en": "Unpin session",
+    "pt": "Desafixar sessão",
+    "n": 1
+   },
+   {
+    "en": "Pin session",
+    "pt": "Fixar sessão",
+    "n": 1
+   },
+   {
     "en": "Share session",
     "pt": "Compartilhar sessão",
     "n": 4
    },
    {
+    "en": "Fork session",
+    "pt": "Bifurcar sessão",
+    "n": 1
+   },
+   {
+    "en": "Export session",
+    "pt": "Exportar sessão",
+    "n": 1
+   },
+   {
+    "en": "Rename session",
+    "pt": "Renomear sessão",
+    "n": 2
+   },
+   {
+    "en": "Mark session as unread",
+    "pt": "Marcar sessão como não lida",
+    "n": 1
+   },
+   {
+    "en": "Create automation from session",
+    "pt": "Criar automação a partir da sessão",
+    "n": 1
+   },
+   {
+    "en": "Unarchive session",
+    "pt": "Desarquivar sessão",
+    "n": 1
+   },
+   {
+    "en": "Archive session",
+    "pt": "Arquivar sessão",
+    "n": 1
+   },
+   {
+    "en": "Couldn't open a new window",
+    "pt": "Não foi possível abrir uma nova janela",
+    "n": 1
+   },
+   {
+    "en": "Your browser blocked the new window. Allow pop-ups for this site.",
+    "pt": "Seu navegador bloqueou a nova janela. Permita pop-ups para este site.",
+    "n": 1
+   },
+   {
+    "en": "View archived",
+    "pt": "Ver arquivadas",
+    "n": 1
+   },
+   {
+    "en": "Finish selecting sessions to reorder projects.",
+    "pt": "Termine de selecionar sessões para reordenar projetos.",
+    "n": 1
+   },
+   {
+    "en": "Finish renaming to reorder projects.",
+    "pt": "Termine de renomear para reordenar projetos.",
+    "n": 1
+   },
+   {
+    "en": "Move up",
+    "pt": "Mover para cima",
+    "n": 1
+   },
+   {
+    "en": "Move down",
+    "pt": "Mover para baixo",
+    "n": 1
+   },
+   {
+    "en": "Move to top",
+    "pt": "Mover para o topo",
+    "n": 1
+   },
+   {
+    "en": "Move to bottom",
+    "pt": "Mover para o fim",
+    "n": 1
+   },
+   {
+    "en": "Already the first project.",
+    "pt": "Já é o primeiro projeto.",
+    "n": 1
+   },
+   {
+    "en": "Already the last project.",
+    "pt": "Já é o último projeto.",
+    "n": 1
+   },
+   {
+    "en": "Manual order",
+    "pt": "Ordem manual",
+    "n": 1
+   },
+   {
+    "en": "Expand All Projects",
+    "pt": "Expandir todos os projetos",
+    "n": 1
+   },
+   {
+    "en": "Collapse all",
+    "pt": "Recolher tudo",
+    "n": 1
+   },
+   {
+    "en": "Collapse All Projects",
+    "pt": "Recolher todos os projetos",
+    "n": 1
+   },
+   {
+    "en": "Unpinned session",
+    "pt": "Sessão desafixada",
+    "n": 1
+   },
+   {
+    "en": "Archive running session?",
+    "pt": "Arquivar sessão em execução?",
+    "n": 1
+   },
+   {
+    "en": "This session's agent is still working. Archiving stops it. You can unarchive the session later.",
+    "pt": "O agente desta sessão ainda está trabalhando. Arquivar o interrompe. Você pode desarquivar a sessão depois.",
+    "n": 1
+   },
+   {
+    "en": "Archive a running session?",
+    "pt": "Arquivar uma sessão em execução?",
+    "n": 1
+   },
+   {
+    "en": "Archive ${e} running sessions?",
+    "pt": "Arquivar ${e} sessões em execução?",
+    "n": 1
+   },
+   {
+    "en": "Archive",
+    "pt": "Arquivar",
+    "n": 2
+   },
+   {
+    "en": "Also delete",
+    "pt": "Excluir também",
+    "n": 1
+   },
+   {
+    "en": "This session has a git worktree.",
+    "pt": "Esta sessão tem um worktree do git.",
+    "n": 1
+   },
+   {
+    "en": "You can change this any time in Settings › Git.",
+    "pt": "Você pode mudar isto a qualquer momento em Configurações › Git.",
+    "n": 1
+   },
+   {
+    "en": "No, archive only",
+    "pt": "Não, apenas arquivar",
+    "n": 1
+   },
+   {
+    "en": "Yes, delete",
+    "pt": "Sim, excluir",
+    "n": 1
+   },
+   {
+    "en": "Choose a short name that is easy to find later.",
+    "pt": "Escolha um nome curto e fácil de achar depois.",
+    "n": 1
+   },
+   {
+    "en": "Session name",
+    "pt": "Nome da sessão",
+    "n": 2
+   },
+   {
+    "en": "Working directory: ${t}",
+    "pt": "Diretório de trabalho: ${t}",
+    "n": 1
+   },
+   {
     "en": "Couldn't delete the automation, so the session was kept",
     "pt": "Não foi possível excluir a automação; por isso a sessão foi mantida",
+    "n": 2
+   },
+   {
+    "en": "Export failed",
+    "pt": "Falha na exportação",
+    "n": 1
+   },
+   {
+    "en": "Sharing is unavailable.",
+    "pt": "O compartilhamento está indisponível.",
+    "n": 1
+   },
+   {
+    "en": "Open in new window",
+    "pt": "Abrir em nova janela",
     "n": 2
    },
    {
@@ -8664,14 +11666,39 @@
     "n": 4
    },
    {
+    "en": "Show space…",
+    "pt": "Mostrar espaço…",
+    "n": 1
+   },
+   {
+    "en": "Hidden",
+    "pt": "Oculto",
+    "n": 1
+   },
+   {
+    "en": "Export",
+    "pt": "Exportar",
+    "n": 1
+   },
+   {
     "en": "Agent info",
     "pt": "Informações do agente",
     "n": 2
    },
    {
+    "en": "Mark as unread",
+    "pt": "Marcar como não lida",
+    "n": 3
+   },
+   {
     "en": "Create automation",
     "pt": "Criar automação",
     "n": 2
+   },
+   {
+    "en": "Move session",
+    "pt": "Mover sessão",
+    "n": 5
    },
    {
     "en": "Add to project",
@@ -8689,8 +11716,38 @@
     "n": 4
    },
    {
+    "en": "Delete session and automation?",
+    "pt": "Excluir sessão e automação?",
+    "n": 2
+   },
+   {
+    "en": "Delete local branch",
+    "pt": "Excluir branch local",
+    "n": 2
+   },
+   {
+    "en": "Delete both",
+    "pt": "Excluir ambos",
+    "n": 2
+   },
+   {
+    "en": "Currently in: ${t}",
+    "pt": "Atualmente em: ${t}",
+    "n": 1
+   },
+   {
     "en": "New nested agent",
     "pt": "Novo agente aninhado",
+    "n": 1
+   },
+   {
+    "en": "Override UI feature flag…",
+    "pt": "Substituir recurso da interface…",
+    "n": 1
+   },
+   {
+    "en": "Couldn't open a shell: ${t.message}",
+    "pt": "Não foi possível abrir um shell: ${t.message}",
     "n": 1
    },
    {
@@ -8949,9 +12006,79 @@
     "n": 1
    },
    {
+    "en": "Leave session?",
+    "pt": "Sair da sessão?",
+    "n": 1
+   },
+   {
+    "en": "Leave",
+    "pt": "Sair",
+    "n": 1
+   },
+   {
+    "en": "Stop session?",
+    "pt": "Parar a sessão?",
+    "n": 1
+   },
+   {
+    "en": "This terminates the running session for",
+    "pt": "Isto encerra a sessão em execução de",
+    "n": 1
+   },
+   {
+    "en": "Conversation histories are kept.",
+    "pt": "Os históricos das conversas são mantidos.",
+    "n": 1
+   },
+   {
+    "en": "Stop session",
+    "pt": "Parar sessão",
+    "n": 4
+   },
+   {
+    "en": "Mark selected as read",
+    "pt": "Marcar selecionadas como lidas",
+    "n": 2
+   },
+   {
+    "en": "Mark selected as unread",
+    "pt": "Marcar selecionadas como não lidas",
+    "n": 2
+   },
+   {
+    "en": "Archive selected",
+    "pt": "Arquivar selecionadas",
+    "n": 2
+   },
+   {
+    "en": "Unarchive selected",
+    "pt": "Desarquivar selecionadas",
+    "n": 2
+   },
+   {
+    "en": "Move selected to project",
+    "pt": "Mover selecionadas para o projeto",
+    "n": 1
+   },
+   {
+    "en": "Delete selected",
+    "pt": "Excluir selecionadas",
+    "n": 1
+   },
+   {
     "en": "No projects yet.",
     "pt": "Nenhum projeto ainda.",
     "n": 3
+   },
+   {
+    "en": "Select all sessions",
+    "pt": "Selecionar todas as sessões",
+    "n": 1
+   },
+   {
+    "en": "Deselect all sessions",
+    "pt": "Desmarcar todas as sessões",
+    "n": 1
    },
    {
     "en": "At most",
@@ -8964,6 +12091,21 @@
     "n": 1
    },
    {
+    "en": "Session settings",
+    "pt": "Configurações da sessão",
+    "n": 1
+   },
+   {
+    "en": "Cost control",
+    "pt": "Controle de custo",
+    "n": 1
+   },
+   {
+    "en": "Project default",
+    "pt": "Padrão do projeto",
+    "n": 3
+   },
+   {
     "en": "On",
     "pt": "Ativado",
     "n": 2
@@ -8972,6 +12114,11 @@
     "en": "Off",
     "pt": "Desativado",
     "n": 2
+   },
+   {
+    "en": "Agent",
+    "pt": "Agente",
+    "n": 4
    },
    {
     "en": "Remove ${e}",
@@ -8999,6 +12146,16 @@
     "n": 2
    },
    {
+    "en": "Project settings",
+    "pt": "Configurações do projeto",
+    "n": 4
+   },
+   {
+    "en": "Copied the branch name",
+    "pt": "Nome da branch copiado",
+    "n": 1
+   },
+   {
     "en": "Show more",
     "pt": "Mostrar mais",
     "n": 6
@@ -9009,6 +12166,51 @@
     "n": 1
    },
    {
+    "en": "Pinned spaces",
+    "pt": "Espaços fixados",
+    "n": 1
+   },
+   {
+    "en": "New project…",
+    "pt": "Novo projeto…",
+    "n": 1
+   },
+   {
+    "en": "New project",
+    "pt": "Novo projeto",
+    "n": 3
+   },
+   {
+    "en": "Create a project, then file sessions into it from a session's menu.",
+    "pt": "Crie um projeto e depois organize sessões nele pelo menu de uma sessão.",
+    "n": 1
+   },
+   {
+    "en": "Choose project icon",
+    "pt": "Escolher ícone do projeto",
+    "n": 1
+   },
+   {
+    "en": "Project name…",
+    "pt": "Nome do projeto…",
+    "n": 1
+   },
+   {
+    "en": "No host available",
+    "pt": "Nenhum host disponível",
+    "n": 1
+   },
+   {
+    "en": "Project source",
+    "pt": "Origem do projeto",
+    "n": 1
+   },
+   {
+    "en": "Branch",
+    "pt": "Branch",
+    "n": 3
+   },
+   {
     "en": "Import failed. Try again.",
     "pt": "Falha na importação. Tente novamente.",
     "n": 1
@@ -9016,6 +12218,36 @@
    {
     "en": "Prompt",
     "pt": "Prompt",
+    "n": 1
+   },
+   {
+    "en": "Save prompt",
+    "pt": "Salvar prompt",
+    "n": 1
+   },
+   {
+    "en": "Restore default",
+    "pt": "Restaurar padrão",
+    "n": 1
+   },
+   {
+    "en": "Run now",
+    "pt": "Executar agora",
+    "n": 2
+   },
+   {
+    "en": "Current host only",
+    "pt": "Somente o host atual",
+    "n": 1
+   },
+   {
+    "en": "Current host or new sandbox",
+    "pt": "Host atual ou novo sandbox",
+    "n": 1
+   },
+   {
+    "en": "Any available host",
+    "pt": "Qualquer host disponível",
     "n": 1
    },
    {
@@ -9039,8 +12271,108 @@
     "n": 1
    },
    {
+    "en": "Color theme",
+    "pt": "Tema de cores",
+    "n": 1
+   },
+   {
+    "en": "Choose a preset, then tune it across light and dark mode.",
+    "pt": "Escolha uma predefinição e ajuste-a nos modos claro e escuro.",
+    "n": 1
+   },
+   {
     "en": "Custom",
     "pt": "Personalizado",
+    "n": 1
+   },
+   {
+    "en": "Background tint",
+    "pt": "Tom do fundo",
+    "n": 1
+   },
+   {
+    "en": "Translucent sidebars",
+    "pt": "Barras laterais translúcidas",
+    "n": 1
+   },
+   {
+    "en": "Theme palette",
+    "pt": "Paleta do tema",
+    "n": 1
+   },
+   {
+    "en": "Settings data",
+    "pt": "Dados das configurações",
+    "n": 1
+   },
+   {
+    "en": "Reset to defaults",
+    "pt": "Restaurar padrões",
+    "n": 1
+   },
+   {
+    "en": "Default transcript view",
+    "pt": "Visão padrão da transcrição",
+    "n": 1
+   },
+   {
+    "en": "Messages from other sessions",
+    "pt": "Mensagens de outras sessões",
+    "n": 1
+   },
+   {
+    "en": "Show in agent pickers",
+    "pt": "Mostrar nos seletores de agente",
+    "n": 1
+   },
+   {
+    "en": "Show all",
+    "pt": "Mostrar todos",
+    "n": 1
+   },
+   {
+    "en": "Filter harnesses and agents",
+    "pt": "Filtrar harnesses e agentes",
+    "n": 1
+   },
+   {
+    "en": "Workspace panel",
+    "pt": "Painel do workspace",
+    "n": 1
+   },
+   {
+    "en": "Sidebar tabs",
+    "pt": "Abas da barra lateral",
+    "n": 1
+   },
+   {
+    "en": "Default Workspace tab",
+    "pt": "Aba padrão do workspace",
+    "n": 1
+   },
+   {
+    "en": "Nested agents",
+    "pt": "Agentes aninhados",
+    "n": 1
+   },
+   {
+    "en": "In the sidebar",
+    "pt": "Na barra lateral",
+    "n": 1
+   },
+   {
+    "en": "In the session title",
+    "pt": "No título da sessão",
+    "n": 1
+   },
+   {
+    "en": "Archived sessions",
+    "pt": "Sessões arquivadas",
+    "n": 1
+   },
+   {
+    "en": "Machine",
+    "pt": "Máquina",
     "n": 1
    },
    {
@@ -9119,9 +12451,24 @@
     "n": 1
    },
    {
+    "en": "Keyboard shortcuts",
+    "pt": "Atalhos de teclado",
+    "n": 1
+   },
+   {
+    "en": "Search settings",
+    "pt": "Buscar configurações",
+    "n": 2
+   },
+   {
     "en": "Settings",
     "pt": "Configurações",
     "n": 1
+   },
+   {
+    "en": "No sessions",
+    "pt": "Nenhuma sessão",
+    "n": 6
    },
    {
     "en": "Automations",
@@ -9131,6 +12478,11 @@
    {
     "en": "Workflows",
     "pt": "Fluxos de trabalho",
+    "n": 1
+   },
+   {
+    "en": "Inbox",
+    "pt": "Caixa de entrada",
     "n": 1
    },
    {
@@ -9144,8 +12496,23 @@
     "n": 2
    },
    {
+    "en": "No archived sessions",
+    "pt": "Nenhuma sessão arquivada",
+    "n": 1
+   },
+   {
+    "en": "No matching conversations",
+    "pt": "Nenhuma conversa correspondente",
+    "n": 1
+   },
+   {
     "en": "Projects",
     "pt": "Projetos",
+    "n": 1
+   },
+   {
+    "en": "No projects",
+    "pt": "Nenhum projeto",
     "n": 1
    },
    {
@@ -9167,6 +12534,11 @@
     "en": "Pane ${t+1}",
     "pt": "Painel ${t+1}",
     "n": 1
+   },
+   {
+    "en": "Mark as read",
+    "pt": "Marcar como lida",
+    "n": 2
    },
    {
     "en": "Move",
@@ -9292,6 +12664,16 @@
     "en": "Close",
     "pt": "Fechar",
     "n": 3
+   },
+   {
+    "en": "Skills",
+    "pt": "Skills",
+    "n": 1
+   },
+   {
+    "en": "Plugins",
+    "pt": "Plugins",
+    "n": 1
    },
    {
     "en": "Go to Settings",
@@ -9524,6 +12906,21 @@
     "n": 2
    },
    {
+    "en": "Open in new window",
+    "pt": "Abrir em nova janela",
+    "n": 1
+   },
+   {
+    "en": "Mark as unread",
+    "pt": "Marcar como não lida",
+    "n": 2
+   },
+   {
+    "en": "Mark as read",
+    "pt": "Marcar como lida",
+    "n": 2
+   },
+   {
     "en": "Create automation",
     "pt": "Criar automação",
     "n": 2
@@ -9532,6 +12929,16 @@
     "en": "Add to project",
     "pt": "Adicionar ao projeto",
     "n": 2
+   },
+   {
+    "en": "Stop session",
+    "pt": "Parar sessão",
+    "n": 1
+   },
+   {
+    "en": "Move session",
+    "pt": "Mover sessão",
+    "n": 1
    }
   ],
   "model-mM68voYI.js": [
@@ -9799,6 +13206,11 @@
     "en": "Off",
     "pt": "Desativado",
     "n": 1
+   },
+   {
+    "en": "Hide",
+    "pt": "Ocultar",
+    "n": 2
    },
    {
     "en": "Clear filters",
@@ -10811,6 +14223,11 @@
     "n": 1
    },
    {
+    "en": "Submit",
+    "pt": "Enviar",
+    "n": 1
+   },
+   {
     "en": "Reject",
     "pt": "Rejeitar",
     "n": 1
@@ -10907,6 +14324,11 @@
     "en": "Not enough room to split this way.",
     "pt": "Não há espaço suficiente para dividir assim.",
     "n": 2
+   },
+   {
+    "en": "Couldn't open a shell: ${t.message}",
+    "pt": "Não foi possível abrir um shell: ${t.message}",
+    "n": 1
    },
    {
     "en": "Close pane",
