@@ -6,7 +6,7 @@ Sem agentes, skills, credenciais ou configs pessoais.
 
 ## Instalar (Windows, PowerShell)
 ```powershell
-git clone https://github.com/deoliveiraphe/IA-wsl.git; cd IA-wsl
+git clone --branch v1.0.0 --depth 1 https://github.com/deoliveiraphe/IA-wsl.git; cd IA-wsl
 powershell -ExecutionPolicy Bypass -File .\windows\new-distro.ps1 -Name wsl-padrao -User seuusuario -FullName "Seu Nome"
 wsl -d wsl-padrao
 ```
