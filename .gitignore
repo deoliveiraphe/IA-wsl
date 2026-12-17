@@ -1,0 +1,7 @@
+# Nunca versionar credenciais ou configs locais
+.env
+.env.*
+*.local
+.databrickscfg
+.databricks/
+*.log
