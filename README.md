@@ -4,6 +4,51 @@ Distro WSL padrão: Ubuntu 26.04 + systemd, bash limpo, Node (fnm+pnpm), Python 
 Chrome headless + fontes, gh/glab/jq, CLIs de IA (Claude Code, Codex, Antigravity `agy`, Omnigent) e Databricks CLI.
 Sem agentes, skills, credenciais ou configs pessoais.
 
+## Instalação rápida (copiar e colar no PowerShell)
+
+Faz tudo em ordem: clona, instala, define a senha, torna padrão, mantém ligada e (se você confirmar) apaga a distro antiga. Ajuste as 3 variáveis da primeira linha. O bloco inteiro roda dentro de `& { }`, então ele para no primeiro erro.
+
+```powershell
+& {
+$Nome = "ia-wsl"; $Antiga = "Ubuntu"; $Usuario = "Seu Nome"
+Set-Location $env:USERPROFILE
+
+# 1. Clonar
+if (Test-Path .\IA-wsl) { Write-Host "A pasta IA-wsl já existe: apague-a ou use-a" -ForegroundColor Red; return }
+git clone --branch v1.0.1 --depth 1 https://github.com/deoliveiraphe/IA-wsl.git
+if ($LASTEXITCODE -ne 0) { Write-Host "Falha no clone" -ForegroundColor Red; return }
+Set-Location .\IA-wsl
+
+# 2. Instalar
+powershell -ExecutionPolicy Bypass -File .\windows\new-distro.ps1 -Name $Nome -FullName $Usuario
+if ($LASTEXITCODE -ne 0) { Write-Host "Instalação falhou" -ForegroundColor Red; return }
+
+# 3. Definir a senha do seu usuário Linux (é a senha do sudo)
+$Login = (wsl -d $Nome -- whoami | Out-String).Trim()
+Write-Host "Defina a senha do usuário '$Login':" -ForegroundColor Cyan
+wsl -d $Nome -u root -- passwd $Login
+$pede = Read-Host "O sudo deve pedir essa senha? (s/N)"
+if ($pede -eq "s") { wsl -d $Nome -u root -- rm -f /etc/sudoers.d/$Login; Write-Host "sudo agora pede senha." -ForegroundColor Green }
+
+# 4. Tornar padrão e manter sempre ligada
+wsl --set-default $Nome
+powershell -ExecutionPolicy Bypass -File .\windows\new-distro.ps1 -Name $Nome -OnlyKeepAlive
+
+# 5. Apagar a antiga (só digitando APAGAR; não tem volta e não faz backup)
+$ok = Read-Host "Digite APAGAR para remover a distro '$Antiga' (Enter para manter)"
+if ($ok -ceq "APAGAR") { wsl --unregister $Antiga; Write-Host "'$Antiga' removida." -ForegroundColor Green }
+else { Write-Host "'$Antiga' mantida." -ForegroundColor Yellow }
+
+# 6. Reiniciar o WSL e subir a nova
+wsl --shutdown
+Start-Sleep 5
+wsl -d $Nome -- bash -lc "sleep 15; omnigent server status"
+wsl -l -v
+}
+```
+
+Esqueceu a senha? `wsl -d ia-wsl -u root` e depois `passwd <seu-usuario>`. Passo a passo detalhado abaixo.
+
 ## Tutorial de instalação (Windows)
 
 Para quem nunca usou WSL. Siga na ordem. Os comandos são no **PowerShell** do Windows, exceto quando estiver marcado como "dentro da distro" (aí é o bash do Ubuntu).
