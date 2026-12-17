@@ -74,7 +74,7 @@ ln -sf "$UD/omnigent.service" "$UD/default.target.wants/omnigent.service"
 
 echo "== Host do Omnigent (servico) + recarga automatica ao fazer login nas CLIs"
 install -d "$HOME/.local/bin" "$HOME/.claude" "$HOME/.codex" "$HOME/.gemini"   # PathChanged exige o diretorio
-for f in ia-wsl-omni-port ia-wsl-host-run ia-wsl-omni-restart; do install -m755 "$SELF_DIR/$f" "$HOME/.local/bin/$f"; done
+for f in ia-wsl-omni-port ia-wsl-host-run ia-wsl-omni-restart ia-wsl-login; do install -m755 "$SELF_DIR/$f" "$HOME/.local/bin/$f"; done
 cat > "$UD/omnigent-host.service" <<'UNIT'
 [Unit]
 Description=Omnigent host daemon (conecta ao servidor desta distro)

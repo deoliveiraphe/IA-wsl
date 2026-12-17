@@ -1,0 +1,196 @@
+#!/usr/bin/env bash
+# ia-wsl-login: menu para fazer os logins das ferramentas da distro.
+# Uso: ia-wsl-login [--status|--all|claude|codex|agy|gh|glab|databricks|git]
+set -uo pipefail
+
+if [ -t 1 ]; then
+  G=$'\033[32m'; Y=$'\033[33m'; R=$'\033[31m'; B=$'\033[1m'; N=$'\033[0m'
+else
+  G=; Y=; R=; B=; N=
+fi
+
+TOOLS=(claude codex agy gh glab databricks git)
+declare -A LABEL=(
+  [claude]="Claude Code" [codex]="Codex" [agy]="Antigravity (agy)"
+  [gh]="GitHub (gh)" [glab]="GitLab (glab)" [databricks]="Databricks"
+  [git]="Git (nome e e-mail)"
+)
+RELOAD=0
+
+have() { command -v "$1" >/dev/null 2>&1; }
+# Ferramenta instalada? (git sempre conta como instalado se existir o binario)
+installed() { have "$1"; }
+
+# status_of <tool>: retorna 0 conectado, 1 pendente, 2 nao instalado
+status_of() {
+  case "$1" in
+    claude)
+      have claude || return 2
+      if claude auth status --text >/dev/null 2>&1; then return 0; fi
+      [ -s "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.credentials.json" ] ;;
+    codex)
+      have codex || return 2
+      codex login status >/dev/null 2>&1 ;;
+    agy)
+      have agy || return 2
+      [ -s "$HOME/.gemini/antigravity-cli/antigravity-oauth-token" ] ||
+        [ -s "$HOME/.config/antigravity/credential-user-scope" ] ;;
+    gh)
+      have gh || return 2
+      gh auth status >/dev/null 2>&1 ;;
+    glab)
+      have glab || return 2
+      glab auth status >/dev/null 2>&1 ;;
+    databricks)
+      have databricks || return 2
+      if [ -r "$HOME/.databrickscfg" ] && grep -Eq '^[[:space:]]*host[[:space:]]*=' "$HOME/.databrickscfg"; then
+        return 0
+      fi
+      return 1 ;;
+    git)
+      have git || return 2
+      [ -n "$(git config --global user.name 2>/dev/null)" ] &&
+        [ -n "$(git config --global user.email 2>/dev/null)" ] ;;
+  esac
+}
+
+mark_reload() { RELOAD=1; }
+
+reload_omnigent() {
+  [ "$RELOAD" = 1 ] || return 0
+  RELOAD=0
+  have systemctl || return 0
+  if systemctl --user list-unit-files omnigent-host.service 2>/dev/null | grep -q omnigent-host.service; then
+    systemctl --user restart omnigent-host.service >/dev/null 2>&1 || true
+    echo "${G}Omnigent recarregado.${N}"
+  fi
+}
+
+print_status() {
+  local i=0 t st
+  echo "${B}Logins do ia-wsl${N}"
+  for t in "${TOOLS[@]}"; do
+    i=$((i + 1))
+    status_of "$t"; st=$?
+    case $st in
+      0) printf '  [%s✓%s] %d. %s     %s(conectado)%s\n' "$G" "$N" "$i" "${LABEL[$t]}" "$G" "$N" ;;
+      2) printf '  [-] %d. %s     %s(não instalado)%s\n' "$i" "${LABEL[$t]}" "$Y" "$N" ;;
+      *) printf '  [ ] %d. %s\n' "$i" "${LABEL[$t]}" ;;
+    esac
+  done
+}
+
+ask() { # ask "prompt" var
+  local __r
+  read -r -p "$1" __r || return 1
+  printf -v "$2" '%s' "$__r"
+}
+
+login_git() {
+  local name email suggest="" gid glogin
+  name=$(git config --global user.name 2>/dev/null || true)
+  email=$(git config --global user.email 2>/dev/null || true)
+  if have gh && gh auth status >/dev/null 2>&1; then
+    gid=$(gh api user --jq .id 2>/dev/null || true)
+    glogin=$(gh api user --jq .login 2>/dev/null || true)
+    [ -n "$gid" ] && [ -n "$glogin" ] && suggest="${gid}+${glogin}@users.noreply.github.com"
+  fi
+  ask "Nome${name:+ [$name]}: " in_name || return 1
+  in_name=${in_name:-$name}
+  [ -n "$suggest" ] && echo "Sugestão (e-mail noreply do GitHub): $suggest"
+  ask "E-mail${email:+ [$email]}${suggest:+ (digite 's' para usar a sugestão)}: " in_email || return 1
+  [ "$in_email" = "s" ] && [ -n "$suggest" ] && in_email=$suggest
+  in_email=${in_email:-$email}
+  if [ -z "$in_name" ] || [ -z "$in_email" ]; then
+    echo "${R}Nome e e-mail são obrigatórios.${N}"; return 1
+  fi
+  git config --global user.name "$in_name" && git config --global user.email "$in_email"
+}
+
+login_databricks() {
+  local url prof args
+  ask "URL do workspace (https://...): " url || return 1
+  url=${url%/}
+  if ! [[ "$url" =~ ^https://[A-Za-z0-9._-]+(:[0-9]+)?(/.*)?$ ]]; then
+    echo "${R}URL inválida: precisa começar com https://${N}"; return 1
+  fi
+  ask "Nome do perfil [DEFAULT]: " prof || return 1
+  prof=${prof:-DEFAULT}
+  args=(auth login --host "$url")
+  args+=(--profile "$prof")
+  databricks "${args[@]}"
+}
+
+# do_login <tool>: 0 sucesso
+do_login() {
+  case "$1" in
+    claude)
+      if claude auth login --help >/dev/null 2>&1; then claude auth login
+      else echo "Abra 'claude' e use /login."; return 1; fi ;;
+    codex) codex login ;;
+    agy) agy login ;;
+    gh) gh auth login ;;
+    glab) glab auth login ;;
+    databricks) login_databricks ;;
+    git) login_git ;;
+  esac
+}
+
+run_one() {
+  local t=$1 st
+  status_of "$t"; st=$?
+  if [ "$st" = 2 ]; then
+    echo "${Y}${LABEL[$t]}: não instalado.${N}"; return 1
+  fi
+  echo "${B}== ${LABEL[$t]} ==${N}"
+  if do_login "$t"; then
+    mark_reload
+    reload_omnigent
+    return 0
+  fi
+  echo "${R}${LABEL[$t]}: login não concluído.${N}"
+  return 1
+}
+
+run_all() {
+  local t st
+  for t in "${TOOLS[@]}"; do
+    status_of "$t"; st=$?
+    [ "$st" = 1 ] && run_one "$t"
+  done
+  return 0
+}
+
+valid_tool() {
+  local t
+  for t in "${TOOLS[@]}"; do [ "$t" = "$1" ] && return 0; done
+  return 1
+}
+
+menu() {
+  local c
+  while true; do
+    echo
+    print_status
+    echo "  A. Fazer todos os pendentes   Q. Sair"
+    ask "Escolha: " c || { echo; return 0; }
+    case "${c,,}" in
+      q|sair) return 0 ;;
+      a) run_all ;;
+      [1-7]) run_one "${TOOLS[$((c - 1))]}" ;;
+      "") ;;
+      *) echo "${R}Opção inválida.${N}" ;;
+    esac
+  done
+}
+
+case "${1:-}" in
+  "") menu ;;
+  --status|-s) print_status; exit 0 ;;
+  --all) run_all ;;
+  -h|--help)
+    echo "Uso: ia-wsl-login [--status|--all|claude|codex|agy|gh|glab|databricks|git]"; exit 0 ;;
+  *)
+    if valid_tool "$1"; then run_one "$1"; exit $?
+    else echo "Opção desconhecida: $1" >&2; exit 2; fi ;;
+esac
