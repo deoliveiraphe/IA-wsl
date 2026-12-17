@@ -1,6 +1,6 @@
 <#
  Cria uma distro WSL Ubuntu 26.04 nova e roda o bootstrap.
- Uso: powershell -ExecutionPolicy Bypass -File .\windows\new-distro.ps1 [-Name wsl-padrao] [-User dev]
+ Uso: powershell -ExecutionPolicy Bypass -File .\windows\new-distro.ps1 [-Name wsl-padrao] [-User dev] [-FullName "Nome Sobrenome"]
         [-InstallDir C:\caminho] [-KeepAlive] [-OnlyKeepAlive] [-RemoveKeepAlive]
  -KeepAlive        apos instalar, registra tarefa agendada que mantem a distro viva (sem janela, sem admin)
  -OnlyKeepAlive    registra a tarefa para uma distro ja existente, sem instalar nada
@@ -9,6 +9,7 @@
 param(
   [string]$Name = "wsl-padrao",
   [string]$User = "",
+  [string]$FullName = "",     # nome de exibicao (GECOS); padrao: nome completo da conta Windows
   [string]$InstallDir = "",
   [string]$RootfsPath = "",   # opcional: rootfs .wsl/.tar local (pula o download)
   [switch]$KeepAlive,
@@ -56,6 +57,17 @@ if (-not $User) {
   $User = ($env:USERNAME.ToLower() -replace '[^a-z0-9_-]', '-')
   if ($User -match '^[0-9-]') { $User = "u$User" }
 }
+# Nome de exibicao: nome completo do Windows (AD/Microsoft), com fallback para o login.
+if (-not $FullName) {
+  try { $FullName = ([adsi]"WinNT://$env:USERDOMAIN/$env:USERNAME,user").FullName.ToString() } catch { }
+  if (-not $FullName) {
+    try { $FullName = (Get-CimInstance Win32_UserAccount -Filter "Name='$env:USERNAME' AND Domain='$env:USERDOMAIN'").FullName } catch { }
+  }
+  if (-not $FullName) { $FullName = $env:USERNAME }
+}
+# GECOS nao aceita ',' ':' nem quebras de linha/controle.
+$FullName = (($FullName -replace '[,:\x00-\x1f]', ' ') -replace '\s+', ' ').Trim()
+if (-not $FullName) { $FullName = $User }
 if ($User -notmatch '^[a-z_][a-z0-9_-]*$') { throw "Usuario invalido '$User' (use ^[a-z_][a-z0-9_-]*`$). Passe -User." }
 
 # Abortar cedo se a distro ja existe.
@@ -63,7 +75,7 @@ $existing = (& wsl.exe -l -q) -replace "`0", "" | ForEach-Object { $_.Trim() } |
 if ($existing -contains $Name) { throw "A distro '$Name' ja existe. Escolha outro -Name ou remova com: wsl --unregister $Name" }
 
 $sw = [Diagnostics.Stopwatch]::StartNew()
-Write-Host "Criando distro '$Name' (usuario '$User')..."
+Write-Host "Criando distro '$Name' (usuario '$User', nome '$FullName')..."
 
 # 1) wsl --install; 2) fallback: baixar o rootfs oficial e importar (redes corporativas bloqueiam o --install com 403).
 & wsl.exe --install Ubuntu-26.04 --name $Name --no-launch
@@ -90,13 +102,17 @@ if (-not $installed) {
 }
 
 # UID 4000 (nao 1000): distros WSL compartilham o cgroup da VM; dois systemd com o mesmo UID colidem (user@UID.service falha).
-Invoke-Wsl -d $Name -u root -- bash -c "id $User >/dev/null 2>&1 || (useradd -m -u 4000 -s /bin/bash -G sudo $User && echo '$User ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/$User && chmod 440 /etc/sudoers.d/$User)"
+# O nome vai em base64 (UTF-8) e e decodificado no Linux: nada interpolado em shell.
+$fnB64 = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($FullName))
+$mkUser = 'U="$1"; FN="$(printf %s "$2" | base64 -d)"; id "$U" >/dev/null 2>&1 || { useradd -m -u 4000 -s /bin/bash -G sudo -c "$FN" "$U" && echo "$U ALL=(ALL) NOPASSWD:ALL" > "/etc/sudoers.d/$U" && chmod 440 "/etc/sudoers.d/$U"; }'
+$mkB64 = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($mkUser))  # sem aspas no argv (PS 5.1 as perde)
+Invoke-Wsl -d $Name -u root -- bash -c "echo $mkB64 | base64 -d | bash -s -- $User $fnB64"
 Invoke-Wsl -d $Name -u root -- bash -c "printf '[user]\ndefault=$User\n' >> /etc/wsl.conf"
 
 $wslRepo = ((& wsl.exe -d $Name -u root -- wslpath -a ($repo -replace '\\','/')) | Out-String).Trim()
 if ($LASTEXITCODE -ne 0 -or -not $wslRepo) { throw "wslpath falhou para $repo" }
-Invoke-Wsl -d $Name -u root -- bash -c "rm -rf /opt/wsl-padrao && cp -r '$wslRepo' /opt/wsl-padrao"
-Invoke-Wsl -d $Name -u root -- bash /opt/wsl-padrao/bootstrap/install.sh $User
+Invoke-Wsl -d $Name -u root -- bash -c "rm -rf /opt/ia-wsl && cp -r '$wslRepo' /opt/ia-wsl"
+Invoke-Wsl -d $Name -u root -- bash /opt/ia-wsl/bootstrap/install.sh $User
 Invoke-Wsl --terminate $Name
 
 if ($KeepAlive) { Register-KeepAlive }
