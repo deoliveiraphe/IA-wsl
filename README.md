@@ -15,7 +15,7 @@ Set-Location $env:USERPROFILE
 
 # 1. Clonar
 if (Test-Path .\IA-wsl) { Write-Host "A pasta IA-wsl já existe: apague-a ou use-a" -ForegroundColor Red; return }
-git clone --branch v1.0.1 --depth 1 https://github.com/deoliveiraphe/IA-wsl.git
+git clone --branch v1.0.2 --depth 1 https://github.com/deoliveiraphe/IA-wsl.git
 if ($LASTEXITCODE -ne 0) { Write-Host "Falha no clone" -ForegroundColor Red; return }
 Set-Location .\IA-wsl
 
@@ -44,6 +44,9 @@ wsl --shutdown
 Start-Sleep 5
 wsl -d $Nome -- bash -lc "sleep 15; omnigent server status"
 wsl -l -v
+
+# 7. (Opcional) Fazer os logins das ferramentas (menu interativo)
+wsl -d $Nome -- bash -lc ia-wsl-login
 }
 ```
 
@@ -71,10 +74,10 @@ Set-Location $env:USERPROFILE
 ```
 
 ### 2. Clonar a versão
-Baixa a versão `v1.0.1` do repositório e entra na pasta.
+Baixa a versão `v1.0.2` do repositório e entra na pasta.
 
 ```powershell
-git clone --branch v1.0.1 --depth 1 https://github.com/deoliveiraphe/IA-wsl.git
+git clone --branch v1.0.2 --depth 1 https://github.com/deoliveiraphe/IA-wsl.git
 Set-Location .\IA-wsl
 ```
 
@@ -168,18 +171,19 @@ wsl -d ia-wsl -u root
 Dentro dessa sessão, defina a senha do usuário com `passwd <usuario>`.
 
 ### 8. Logins
-Dentro da distro, faça login nas ferramentas que for usar:
+Dentro da distro, faça login nas ferramentas que for usar. Tudo de uma vez pelo menu: `ia-wsl-login` (sem argumento abre o menu; `ia-wsl-login --status` mostra o que falta; `ia-wsl-login --all` percorre todos; `ia-wsl-login <ferramenta>` faz só uma). Ou, individualmente:
 
-```bash
-claude
-codex login
-agy
-gh auth login
-glab auth login
-databricks auth login --host <url-do-seu-workspace>
-```
+| Ferramenta | Comando |
+|---|---|
+| Claude Code | `claude` |
+| Codex | `codex login` |
+| Antigravity (agy) | `agy` |
+| GitHub | `gh auth login` |
+| GitLab | `glab auth login` |
+| Databricks | `databricks auth login --host <url-do-seu-workspace>` |
+| Git (nome e e-mail) | `git config --global user.name "Seu Nome"` e `git config --global user.email "voce@exemplo.com"` |
 
-Para o Databricks, você pode pedir ao Claude (veja [Primeiros passos](#primeiros-passos-com-o-claude)). Nunca commite a URL do workspace.
+O host do Omnigent sobe sozinho e recarrega automaticamente quando as credenciais do Claude, Codex ou agy mudam; não há comando manual de `omnigent host`. Para o Databricks, você pode pedir ao Claude (veja [Primeiros passos](#primeiros-passos-com-o-claude)). Nunca commite a URL do workspace.
 
 ### 9. Abrir o Omnigent
 Abra http://localhost:6767 no navegador. Se outra distro já usa a porta 6767, veja a porta certa dentro da `ia-wsl`:
@@ -200,7 +204,22 @@ sudo chfn -f "Novo Nome" $USER && ia-wsl-patch-ui
 Depois, Ctrl+Shift+R no navegador.
 
 ## Logins pós-instalação
-Os comandos de login estão no [passo 8 do tutorial](#8-logins).
+Tabela de comandos e o atalho `ia-wsl-login` (menu, `--status`, `--all`) estão no [passo 8 do tutorial](#8-logins).
+
+## Atualizar uma instalação existente
+Atualiza a distro já criada para uma versão nova do repositório, sem recriá-la (dados e logins ficam). No PowerShell:
+
+```powershell
+git -C "$env:USERPROFILE\IA-wsl" fetch --tags@@DEPTH@@
+git -C "$env:USERPROFILE\IA-wsl" checkout v1.0.2
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\IA-wsl\windows\new-distro.ps1" -Name ia-wsl -Update
+wsl --terminate ia-wsl
+```
+
+## Problemas comuns
+- Host do Omnigent offline (projetos sem máquina disponível): dentro da distro, `ia-wsl-omni-restart`.
+- Omnigent não abre em http://localhost:6767: outra distro pode estar usando a porta; rode `omnigent server status` dentro da `ia-wsl` e use a porta mostrada.
+- Depois de um login novo, o host recarrega sozinho em alguns segundos; se não, `ia-wsl-omni-restart`.
 
 ## Versões (v1.0 congelada)
 Tudo fica fixo em `bootstrap/versions.env` (tabela em [VERSIONS.md](VERSIONS.md)); `verify.sh` confere as versões exatas.

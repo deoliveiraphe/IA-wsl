@@ -1,4 +1,4 @@
-# Versoes da v1.0 (fonte: `bootstrap/versions.env`)
+# Versoes da v1.0.2 (fonte: `bootstrap/versions.env`)
 
 | Ferramenta | Versao | Como e fixada | Autoupdate |
 |---|---|---|---|
