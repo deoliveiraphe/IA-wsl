@@ -5,3 +5,7 @@
 .databrickscfg
 .databricks/
 *.log
+*.egg-info/
+__pycache__/
+*.orig
+node_modules/
