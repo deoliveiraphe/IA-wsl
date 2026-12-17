@@ -103,7 +103,7 @@ S="$HOME/.claude/settings.json"
 jq --arg c "$HOME/.local/bin/ia-wsl-usage-statusline" \
   'if has("statusLine") then . else . + {statusLine: {type: "command", command: $c}} end' "$S" > "$S.tmp" && mv "$S.tmp" "$S"
 cp "$REPO/services/usage-collector/ia-wsl-usage-collector.service" "$UD/"
-sed -i 's#^ExecStart=.*#ExecStart=%h/.local/bin/ia-wsl-collector-run#' "$UD/ia-wsl-usage-collector.service"
+sed -i -e 's#^ExecStart=.*#ExecStart=%h/.local/bin/ia-wsl-collector-run#' -e '/^PrivateTmp=/d' "$UD/ia-wsl-usage-collector.service"   # PrivateTmp impede 'ss -p' no wrapper
 ln -sf "$UD/ia-wsl-usage-collector.service" "$UD/default.target.wants/ia-wsl-usage-collector.service"
 if systemctl --user daemon-reload 2>/dev/null; then
   systemctl --user enable ia-wsl-usage-collector.service >/dev/null 2>&1 || true

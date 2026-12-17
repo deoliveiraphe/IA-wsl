@@ -1,5 +1,17 @@
 #!/usr/bin/env bash
-# Inicia o coletor de uso apontando para o servidor Omnigent local (descobre a porta; padrao 6767).
-export PATH="$HOME/.local/bin:$PATH"
-URL="$(omnigent server status 2>/dev/null | grep -Eo 'http://(127\.0\.0\.1|localhost):[0-9]+' | head -1)"
-exec /usr/bin/python3 "$HOME/.local/share/ia-wsl/usage-collector/collector.py" --interval 30 --url "${URL:-http://127.0.0.1:6767}"
+# Inicia o coletor de uso apontando para o servidor Omnigent DESTA distro.
+# A porta vem dos sockets em escuta dentro do cgroup do omnigent.service (nao usa `omnigent server status`,
+# que pode achar o servidor de outra distro na 6767, pois as distros WSL2 compartilham o localhost).
+for _ in $(seq 1 30); do
+  CG="$(systemctl --user show omnigent.service -p ControlGroup --value 2>/dev/null)"
+  PIDS="$(cat "/sys/fs/cgroup${CG}/cgroup.procs" 2>/dev/null | paste -sd'|')"
+  if [ -n "$PIDS" ]; then
+    for PORT in $(ss -Hltnp 2>/dev/null | grep -E "pid=($PIDS)," | awk '{print $4}' | sed 's/.*://' | sort -un); do
+      if curl -fs -m 3 "http://127.0.0.1:$PORT/v1/projects" >/dev/null; then
+        exec /usr/bin/python3 "$HOME/.local/share/ia-wsl/usage-collector/collector.py" --interval 30 --url "http://127.0.0.1:$PORT"
+      fi
+    done
+  fi
+  sleep 2
+done
+echo "servidor Omnigent local nao encontrado" >&2; exit 1
