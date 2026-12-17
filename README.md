@@ -1,57 +1,221 @@
 # IA-wsl
 
-Distro WSL padrao: Ubuntu 26.04 + systemd, bash limpo, Node (fnm+pnpm), Python (uv, pipx), Docker CE,
+Distro WSL padrão: Ubuntu 26.04 + systemd, bash limpo, Node (fnm+pnpm), Python (uv, pipx), Docker CE,
 Chrome headless + fontes, gh/glab/jq, CLIs de IA (Claude Code, Codex, Antigravity `agy`, Omnigent) e Databricks CLI.
 Sem agentes, skills, credenciais ou configs pessoais.
 
-## Instalar (Windows, PowerShell)
+## Tutorial de instalação (Windows)
+
+Para quem nunca usou WSL. Siga na ordem. Os comandos são no **PowerShell** do Windows, exceto quando estiver marcado como "dentro da distro" (aí é o bash do Ubuntu).
+
+### 0. Pré-requisitos
+- Windows 10/11 com WSL 2. Atualize com `wsl --update` (recomendado: versão 2.4.4 ou superior, confira com `wsl --version`).
+- git instalado (`git --version`) e ~15 GB livres em disco.
+- Em rede corporativa, o download do Ubuntu pode levar ~15 min.
+
 ```powershell
-git clone --branch v1.0.1 --depth 1 https://github.com/deoliveiraphe/IA-wsl.git; cd IA-wsl
-powershell -ExecutionPolicy Bypass -File .\windows\new-distro.ps1 -Name wsl-padrao -User seuusuario -FullName "Seu Nome"
-wsl -d wsl-padrao
+wsl --update
+git --version
 ```
-`-FullName` e o nome de exibicao (padrao: nome completo da conta Windows; vira o nome do usuario no Omnigent). `-User` e opcional (padrao: seu login do Windows em minusculas, sem caracteres invalidos). `-InstallDir` define onde fica o disco da distro.
-Se `wsl --install` falhar (ex.: 403 em rede corporativa), o script baixa o rootfs oficial do Ubuntu 26.04 e usa `wsl --import`.
-Ou em uma distro Ubuntu 26.04 existente: `sudo bash bootstrap/install.sh <usuario>` e depois `wsl.exe --terminate <distro>`.
-O repo fica copiado, somente leitura, em `/opt/ia-wsl`. Idempotente; log em `/var/log/wsl-padrao.log`. Conferir: `bash bootstrap/verify.sh`.
 
-## Logins pos-instalacao
-`claude` · `codex login` · `agy` · `gh auth login` · `glab auth login` · `databricks auth login --host <url>`
+### 1. Abrir o PowerShell e ir para a pasta do usuário
+Abra o **PowerShell normal** (sem "Executar como administrador") e vá para a sua pasta de usuário.
 
-## Versoes (v1.0 congelada)
-Tudo fica fixo em `bootstrap/versions.env` (tabela em [VERSIONS.md](VERSIONS.md)); `verify.sh` confere as versoes exatas.
-Autoupdate desligado onde possivel (Claude: `DISABLE_AUTOUPDATER=1`; Codex: aviso desligado); `agy` se atualiza sozinho (sem opcao). Pacotes apt de terceiros (docker, chrome, gh, glab) ficam em `apt-mark hold`; `unattended-upgrades` segue so com seguranca.
+```powershell
+Set-Location $env:USERPROFILE
+```
+
+### 2. Clonar a versão
+Baixa a versão `v1.0.1` do repositório e entra na pasta.
+
+```powershell
+git clone --branch v1.0.1 --depth 1 https://github.com/deoliveiraphe/IA-wsl.git
+Set-Location .\IA-wsl
+```
+
+Se a pasta `IA-wsl` já existir, apague antes, a partir de `$env:USERPROFILE`: `Remove-Item -Recurse -Force $env:USERPROFILE\IA-wsl`.
+
+### 3. Instalar
+Cria a distro `ia-wsl` e roda o bootstrap. Leva ~13 min de download e ~5 min de instalação.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\windows\new-distro.ps1 -Name ia-wsl -FullName "Seu Nome"
+```
+
+- `-FullName`: nome de exibição no Omnigent. Padrão: nome completo da conta Windows.
+- `-User` (opcional): usuário Linux. Padrão: seu login do Windows em minúsculas, com ponto virando hífen (ex.: `pedro.oliveira` vira `pedro-oliveira`).
+- `-InstallDir` (opcional): pasta onde fica o disco da distro. Padrão: `%LOCALAPPDATA%\wsl\ia-wsl`.
+- Se `wsl --install` falhar (ex.: 403 em rede corporativa), o script baixa o Ubuntu 26.04 oficial sozinho e usa `wsl --import`.
+
+**Atenção:** rode o comando **de dentro da pasta IA-wsl** (passo 2). Se aparecer `O argumento '.\windows\new-distro.ps1' ... não existe` seguido de `Windows PowerShell Copyright`, você estava na pasta errada e abriu um PowerShell dentro de outro. Digite `exit` e use o caminho completo:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\IA-wsl\windows\new-distro.ps1" -Name ia-wsl -FullName "Seu Nome"
+```
+
+### 4. Conferir
+Roda a verificação dentro da distro.
+
+```powershell
+wsl -d ia-wsl -- bash /opt/ia-wsl/bootstrap/verify.sh
+```
+
+Deve terminar com `RESULTADO: TUDO OK`. O repo fica copiado, somente leitura, em `/opt/ia-wsl`, e o log da instalação fica em `/var/log/wsl-padrao.log`.
+
+Já tem uma distro Ubuntu 26.04 e não quer criar outra? Dentro dela, rode `sudo bash bootstrap/install.sh <usuario>` e depois `wsl.exe --terminate <distro>`.
+
+### 5. Tornar padrão
+Faz com que `wsl` abra a `ia-wsl` por padrão.
+
+```powershell
+wsl --set-default ia-wsl
+wsl -l -v
+```
+
+A `ia-wsl` aparece com `*` na lista. Para outros programas:
+- Windows Terminal: Configurações → Inicialização → Perfil padrão.
+- VS Code: comando "WSL: Connect to WSL using Distro…".
+
+### 6. Manter sempre ligada (opcional)
+Registra uma tarefa que inicia a distro no logon do Windows (sem janela, sem admin).
+
+```powershell
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\IA-wsl\windows\new-distro.ps1" -Name ia-wsl -OnlyKeepAlive
+```
+
+Recomendamos criar (ou editar) `%USERPROFILE%\.wslconfig` para o Windows não encerrar a VM por ociosidade. Se a TI gerencia esse arquivo, combine com ela:
+
+```ini
+[wsl2]
+vmIdleTimeout=-1
+
+[general]
+instanceIdleTimeout=-1
+```
+
+Para aplicar, reinicie o WSL:
+
+```powershell
+wsl --shutdown
+```
+
+### 7. Senha do sudo
+Entre na distro com `wsl -d ia-wsl` (ou só `wsl`, se ela já for a padrão).
+
+O usuário é criado **sem senha** e com `sudo` sem senha. Para definir a senha, dentro da distro:
+
+```bash
+sudo passwd $USER
+```
+
+Só depois de definir a senha, faça o `sudo` passar a pedir senha:
+
+```bash
+sudo rm /etc/sudoers.d/$USER
+```
+
+Se perder o acesso, abra o PowerShell e entre como root:
+
+```powershell
+wsl -d ia-wsl -u root
+```
+
+Dentro dessa sessão, defina a senha do usuário com `passwd <usuario>`.
+
+### 8. Logins
+Dentro da distro, faça login nas ferramentas que for usar:
+
+```bash
+claude
+codex login
+agy
+gh auth login
+glab auth login
+databricks auth login --host <url-do-seu-workspace>
+```
+
+Para o Databricks, você pode pedir ao Claude (veja [Primeiros passos](#primeiros-passos-com-o-claude)). Nunca commite a URL do workspace.
+
+### 9. Abrir o Omnigent
+Abra http://localhost:6767 no navegador. Se outra distro já usa a porta 6767, veja a porta certa dentro da `ia-wsl`:
+
+```bash
+omnigent server status
+```
+
+Na primeira vez, pode ser preciso Ctrl+Shift+R para carregar a tradução.
+
+### 10. Trocar o nome exibido no Omnigent
+Dentro da distro, troque o nome e reaplique a tradução e o nome de exibição:
+
+```bash
+sudo chfn -f "Novo Nome" $USER && ia-wsl-patch-ui
+```
+
+Depois, Ctrl+Shift+R no navegador.
+
+## Logins pós-instalação
+Os comandos de login estão no [passo 8 do tutorial](#8-logins).
+
+## Versões (v1.0 congelada)
+Tudo fica fixo em `bootstrap/versions.env` (tabela em [VERSIONS.md](VERSIONS.md)); `verify.sh` confere as versões exatas.
+Autoupdate desligado onde possível (Claude: `DISABLE_AUTOUPDATER=1`; Codex: aviso desligado); `agy` se atualiza sozinho (sem opção). Pacotes apt de terceiros (docker, chrome, gh, glab) ficam em `apt-mark hold`; `unattended-upgrades` segue só com segurança.
 Para atualizar uma ferramenta, altere `versions.env` e rode `sudo bash /opt/ia-wsl/bootstrap/install.sh <usuario>` com o repo novo.
 
 ## Aba Uso do Omnigent
-Menu lateral "Uso": limites de 5 h e semanal do Claude Code, Codex e agy (como o `/usage`), atualizados a cada 30 s por `ia-wsl-usage-collector.service`. O Claude so informa durante sessoes interativas; aparece um projeto "uso1 ..." na lista (veja `extensions/omnigent-uso/README.md`). A status line do Claude e configurada so se voce ainda nao tiver uma.
+Menu lateral "Uso": limites de 5 h e semanal do Claude Code, Codex e agy (como o `/usage`), atualizados a cada 30 s por `ia-wsl-usage-collector.service`. O Claude só informa durante sessões interativas; aparece um projeto "uso1 ..." na lista (veja `extensions/omnigent-uso/README.md`). A status line do Claude é configurada só se você ainda não tiver uma.
 
-## Traducao pt-BR da UI
-O instalador aplica `patches/omnigent-pt-br` (travado no Omnigent 0.26.0) e o seu nome de exibicao. Se falhar, o Omnigent fica em ingles e o resto segue.
-Trocar o nome depois: `sudo chfn -f "Novo Nome" $USER && ia-wsl-patch-ui` (depois Ctrl+Shift+R no navegador).
+## Tradução pt-BR da UI
+O instalador aplica `patches/omnigent-pt-br` (travado no Omnigent 0.26.0) e o seu nome de exibição. Se falhar, o Omnigent fica em inglês e o resto segue.
+Para trocar o nome depois, veja o [passo 10 do tutorial](#10-trocar-o-nome-exibido-no-omnigent).
 
 ## Primeiros passos com o Claude
-Dentro da distro, rode `claude`, faca login e peca, por exemplo:
+Dentro da distro, rode `claude`, faça login e peça, por exemplo:
 - "Configure o Databricks CLI para o meu workspace (vou te passar a URL) com `databricks auth login` e teste com `databricks current-user me`."
-- "Configure meu git (nome e e-mail) e faca `gh auth login`."
+- "Configure meu git (nome e e-mail) e faça `gh auth login`."
 
-URLs de workspace, tokens e e-mails ficam so na sua maquina (`~/.databrickscfg`, `~/.databricks/`); nunca coloque no repositorio.
+URLs de workspace, tokens e e-mails ficam só na sua máquina (`~/.databrickscfg`, `~/.databricks/`); nunca coloque no repositório.
 
 ## Manter a distro e o Omnigent sempre ativos
-- O Omnigent sobe como servico systemd de usuario (`omnigent.service`, linger ativo) assim que a distro inicia; UI em http://localhost:6767.
-- Para o Windows nao encerrar a VM por ociosidade, em `%USERPROFILE%\.wslconfig`:
-  `[wsl2] vmIdleTimeout=-1` e `[general] instanceIdleTimeout=-1`.
-- Para iniciar a distro no logon do Windows: `-KeepAlive` na instalacao, ou `-Name <nome> -OnlyKeepAlive` numa distro existente (tarefa `wsl-keepalive-<nome>`, sem janela, sem limite de tempo, sem admin).
-- Remover a tarefa: `powershell -ExecutionPolicy Bypass -File .\windows\new-distro.ps1 -Name <nome> -RemoveKeepAlive`.
+- O Omnigent sobe como serviço systemd de usuário (`omnigent.service`, linger ativo) assim que a distro inicia; UI em http://localhost:6767.
+- Para iniciar a distro no logon do Windows e evitar que a VM seja encerrada por ociosidade, veja o [passo 6 do tutorial](#6-manter-sempre-ligada-opcional).
+- Para remover a tarefa, veja [Desinstalar / começar de novo](#desinstalar--começar-de-novo).
 
-## Seguranca (leia antes de usar)
-- O usuario criado tem `sudo` sem senha e esta no grupo `docker` (equivale a root dentro da distro). Para exigir senha: `sudo passwd $USER` e remova `/etc/sudoers.d/$USER`.
-- A API local do Omnigent nao tem autenticacao e escuta so em 127.0.0.1; nao exponha a porta.
-- Instaladores (Claude Code, agy, Databricks, fnm, uv) vem dos sites oficiais por HTTPS, ainda sem verificacao de checksum (previsto para a v1.1). O agy nao permite fixar versao e se atualiza sozinho.
-- Nenhuma credencial vai para o repositorio nem para a aba Uso (so percentuais e horarios de renovacao).
+## Segurança (leia antes de usar)
+- O usuário criado tem `sudo` sem senha e está no grupo `docker` (equivale a root dentro da distro). Para exigir senha, veja o [passo 7 do tutorial](#7-senha-do-sudo).
+- A API local do Omnigent não tem autenticação e escuta só em 127.0.0.1; não exponha a porta.
+- Instaladores (Claude Code, agy, Databricks, fnm, uv) vêm dos sites oficiais por HTTPS, ainda sem verificação de checksum (previsto para a v1.1). O agy não permite fixar versão e se atualiza sozinho.
+- Nenhuma credencial vai para o repositório nem para a aba Uso (só percentuais e horários de renovação).
 
-## Testar numa maquina que ja tem outra distro WSL
-- Use outro nome (`-Name ia-wsl-teste`); o script aborta se o nome ja existir. Nao use `-KeepAlive` em teste.
+## Testar numa máquina que já tem outra distro WSL
+- Use outro nome (`-Name ia-wsl-teste`); o script aborta se o nome já existir. Não use `-KeepAlive` em teste.
 - As distros WSL2 compartilham a rede da VM: se a 6767 estiver ocupada pela outra distro, o Omnigent sobe em outra porta. Veja com `omnigent server status`.
-- O usuario criado usa UID 4000 para nao colidir com o UID 1000 da outra distro (systemd compartilha o cgroup).
+- O usuário criado usa UID 4000 para não colidir com o UID 1000 da outra distro (systemd compartilha o cgroup).
 - Remover o teste: `wsl --unregister ia-wsl-teste`.
+
+## Desinstalar / começar de novo
+Antes, faça backup do que importa. O comando abaixo grava a distro inteira em um `.tar` na sua pasta de usuário:
+
+```powershell
+wsl --export ia-wsl "$env:USERPROFILE\ia-wsl-backup.tar"
+```
+
+Depois, apague tudo. O bloco abaixo **apaga tudo que estiver dentro da distro, sem volta**:
+
+```powershell
+# 1. Remover a tarefa que mantém a distro ligada (se criou no passo 6)
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\IA-wsl\windows\new-distro.ps1" -Name ia-wsl -RemoveKeepAlive
+# 2. Desligar e apagar a distro (APAGA TUDO que estiver dentro dela, sem volta)
+wsl --terminate ia-wsl
+wsl --unregister ia-wsl
+# 3. Apagar a pasta do disco e o clone
+Remove-Item -Recurse -Force "$env:LOCALAPPDATA\wsl\ia-wsl" -ErrorAction SilentlyContinue
+Remove-Item -Recurse -Force "$env:USERPROFILE\IA-wsl" -ErrorAction SilentlyContinue
+# 4. (Se ela era a padrão) escolher outra distro padrão
+wsl -l -v
+wsl --set-default <outra-distro>
+```
+
+Se você usou `-InstallDir` no passo 3, ajuste o caminho do passo 3 para a pasta escolhida.
+
+Para reinstalar, volte ao [passo 1](#1-abrir-o-powershell-e-ir-para-a-pasta-do-usuário).
