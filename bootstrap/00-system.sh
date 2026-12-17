@@ -2,6 +2,8 @@
 # Roda como root. Idempotente. Configura wsl.conf, apt, repositorios oficiais e Databricks CLI.
 set -euo pipefail
 
+SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+. "$SELF_DIR/versions.env"   # versoes congeladas
 TARGET_USER="${TARGET_USER:?defina TARGET_USER}"
 export DEBIAN_FRONTEND=noninteractive
 CODENAME="$(. /etc/os-release && echo "$VERSION_CODENAME")"
@@ -67,8 +69,14 @@ systemctl enable docker containerd >/dev/null 2>&1 || true
 echo "== linger (servicos do usuario sobem com a distro, sem login)"
 loginctl enable-linger "$TARGET_USER" 2>/dev/null || mkdir -p /var/lib/systemd/linger && touch "/var/lib/systemd/linger/$TARGET_USER"
 
-echo "== Databricks CLI (instalador oficial)"
-if ! command -v databricks >/dev/null; then
-  curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+echo "== apt-mark hold (sem upgrade acidental dos pacotes de terceiros)"
+HOLD=""
+for p in $(dpkg-query -W -f='${Package}\n' 'docker-ce*' containerd.io 'docker-*-plugin' google-chrome-stable gh glab 2>/dev/null); do HOLD="$HOLD $p"; done
+[ -n "$HOLD" ] && apt-mark hold $HOLD >/dev/null && echo "hold:$HOLD"
+# unattended-upgrades fica no padrao do Ubuntu (somente seguranca); os pacotes acima ficam fora por causa do hold.
+
+echo "== Databricks CLI $DATABRICKS_VERSION (instalador da tag)"
+if [ "$(databricks --version 2>/dev/null | awk '{print $NF}' | tr -d v)" != "$DATABRICKS_VERSION" ]; then
+  curl -fsSL "https://raw.githubusercontent.com/databricks/setup-cli/v${DATABRICKS_VERSION}/install.sh" | sh
 fi
 echo "00-system OK"

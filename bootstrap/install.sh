@@ -14,6 +14,8 @@ exec > >(tee -a "$LOG") 2>&1
 echo "##### wsl-padrao $(date -Is) usuario=$TARGET_USER"
 bash "$DIR/00-system.sh"
 sudo -u "$TARGET_USER" -H bash "$DIR/10-user.sh"
+# copia de referencia somente leitura (permite reaplicar o patch depois)
+case "$DIR" in /opt/ia-wsl/*) chmod -R a-w,a+rX /opt/ia-wsl ;; esac
 echo "== versoes instaladas"
 sudo -u "$TARGET_USER" -H bash -lc "bash '$DIR/verify.sh'" || true
 cat <<MSG

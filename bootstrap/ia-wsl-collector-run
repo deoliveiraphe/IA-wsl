@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Inicia o coletor de uso apontando para o servidor Omnigent local (descobre a porta; padrao 6767).
+export PATH="$HOME/.local/bin:$PATH"
+URL="$(omnigent server status 2>/dev/null | grep -Eo 'http://(127\.0\.0\.1|localhost):[0-9]+' | head -1)"
+exec /usr/bin/python3 "$HOME/.local/share/ia-wsl/usage-collector/collector.py" --interval 30 --url "${URL:-http://127.0.0.1:6767}"
