@@ -4,13 +4,12 @@ After=default.target
 
 [Service]
 Type=simple
-# Ajuste OMNIGENT_URL se o servidor nao estiver na 6767. Somente localhost e aceito.
-Environment=OMNIGENT_URL=http://127.0.0.1:6767
-ExecStart=/usr/bin/python3 %h/.local/share/ia-wsl/usage-collector/collector.py --interval 30
+# O wrapper descobre a porta do Omnigent DESTA distro (cgroup do omnigent.service); so localhost.
+ExecStart=%h/.local/bin/ia-wsl-collector-run
 Restart=on-failure
 RestartSec=10
 NoNewPrivileges=true
-PrivateTmp=true
+# Sem PrivateTmp: o wrapper usa 'ss -p' para achar a porta.
 
 [Install]
 WantedBy=default.target

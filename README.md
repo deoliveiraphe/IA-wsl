@@ -44,6 +44,12 @@ URLs de workspace, tokens e e-mails ficam so na sua maquina (`~/.databrickscfg`,
 - Para iniciar a distro no logon do Windows: `-KeepAlive` na instalacao, ou `-Name <nome> -OnlyKeepAlive` numa distro existente (tarefa `wsl-keepalive-<nome>`, sem janela, sem limite de tempo, sem admin).
 - Remover a tarefa: `powershell -ExecutionPolicy Bypass -File .\windows\new-distro.ps1 -Name <nome> -RemoveKeepAlive`.
 
+## Seguranca (leia antes de usar)
+- O usuario criado tem `sudo` sem senha e esta no grupo `docker` (equivale a root dentro da distro). Para exigir senha: `sudo passwd $USER` e remova `/etc/sudoers.d/$USER`.
+- A API local do Omnigent nao tem autenticacao e escuta so em 127.0.0.1; nao exponha a porta.
+- Instaladores (Claude Code, agy, Databricks, fnm, uv) vem dos sites oficiais por HTTPS, ainda sem verificacao de checksum (previsto para a v1.1). O agy nao permite fixar versao e se atualiza sozinho.
+- Nenhuma credencial vai para o repositorio nem para a aba Uso (so percentuais e horarios de renovacao).
+
 ## Testar numa maquina que ja tem outra distro WSL
 - Use outro nome (`-Name ia-wsl-teste`); o script aborta se o nome ja existir. Nao use `-KeepAlive` em teste.
 - As distros WSL2 compartilham a rede da VM: se a 6767 estiver ocupada pela outra distro, o Omnigent sobe em outra porta. Veja com `omnigent server status`.
