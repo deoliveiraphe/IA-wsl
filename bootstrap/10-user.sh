@@ -72,6 +72,49 @@ WantedBy=default.target
 UNIT
 ln -sf "$UD/omnigent.service" "$UD/default.target.wants/omnigent.service"
 
+echo "== Host do Omnigent (servico) + recarga automatica ao fazer login nas CLIs"
+install -d "$HOME/.local/bin" "$HOME/.claude" "$HOME/.codex" "$HOME/.gemini"   # PathChanged exige o diretorio
+for f in ia-wsl-omni-port ia-wsl-host-run ia-wsl-omni-restart; do install -m755 "$SELF_DIR/$f" "$HOME/.local/bin/$f"; done
+cat > "$UD/omnigent-host.service" <<'UNIT'
+[Unit]
+Description=Omnigent host daemon (conecta ao servidor desta distro)
+After=omnigent.service
+Requires=omnigent.service
+
+[Service]
+ExecStart=%h/.local/bin/ia-wsl-host-run
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
+UNIT
+cat > "$UD/omnigent-host-reload.service" <<'UNIT'
+[Unit]
+Description=Reinicia o host do Omnigent apos mudanca de credenciais
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sleep 3
+ExecStartPost=/usr/bin/systemctl --user restart omnigent-host.service
+UNIT
+cat > "$UD/omnigent-host-reload.path" <<'UNIT'
+[Unit]
+Description=Observa credenciais das CLIs (claude, codex, agy)
+
+[Path]
+PathChanged=%h/.claude/.credentials.json
+PathChanged=%h/.codex/auth.json
+PathChanged=%h/.gemini/oauth_creds.json
+PathChanged=%h/.gemini/antigravity/oauth_creds.json
+Unit=omnigent-host-reload.service
+
+[Install]
+WantedBy=default.target
+UNIT
+ln -sf "$UD/omnigent-host.service" "$UD/default.target.wants/omnigent-host.service"
+ln -sf "$UD/omnigent-host-reload.path" "$UD/default.target.wants/omnigent-host-reload.path"
+
 echo "== Traducao pt-BR da UI do Omnigent"
 DISPLAY_NAME="$(getent passwd "$(id -un)" | cut -d: -f5 | cut -d, -f1)"
 if ! python3 -I "$REPO/patches/omnigent-pt-br/apply.py" "$OMNI_PKG" ${DISPLAY_NAME:+--display-name "$DISPLAY_NAME"}; then
@@ -107,7 +150,9 @@ sed -i -e 's#^ExecStart=.*#ExecStart=%h/.local/bin/ia-wsl-collector-run#' -e '/^
 ln -sf "$UD/ia-wsl-usage-collector.service" "$UD/default.target.wants/ia-wsl-usage-collector.service"
 if systemctl --user daemon-reload 2>/dev/null; then
   systemctl --user enable ia-wsl-usage-collector.service >/dev/null 2>&1 || true
-  systemctl --user restart omnigent.service ia-wsl-usage-collector.service || true
+  systemctl --user enable omnigent-host.service omnigent-host-reload.path >/dev/null 2>&1 || true
+  systemctl --user restart omnigent.service omnigent-host.service ia-wsl-usage-collector.service || true
+  systemctl --user restart omnigent-host-reload.path || true
 else
   echo "(systemd de usuario indisponivel agora; os servicos sobem apos reiniciar a distro)"
 fi

@@ -35,6 +35,9 @@ chk fonts bash -c 'fc-list | grep -ci "noto color emoji\|liberation" | grep -v "
 exact claude "$CLAUDE_VERSION" claude --version; exact codex "$CODEX_VERSION" codex --version; chk agy agy --version
 exact omnigent "$OMNIGENT_VERSION" bash -c 'uv tool list | grep "^omnigent "'
 chk omni-svc bash -c 'systemctl --user is-active omnigent.service'
+chk host-svc  bash -c 'systemctl --user is-active omnigent-host.service'
+chk host-path bash -c 'systemctl --user is-active omnigent-host-reload.path'
+chk host-conn bash -c 'P="$(ia-wsl-omni-port)" || exit 1; for _ in $(seq 1 20); do omnigent server status 2>&1 | grep -qiE "host daemon attached: *yes" && { echo "host attached (porta $P)"; exit 0; }; sleep 3; done; omnigent server status 2>&1 | head -5; exit 1'
 chk uso-svc bash -c 'systemctl --user is-active ia-wsl-usage-collector.service'
 chk uso-ext bash -c '"$(uv tool dir)/omnigent/bin/python" -c "import importlib.metadata as m; print(m.version(\"ia-wsl-omnigent-uso\"))"'
 chk statusline bash -c 'jq -e ".statusLine.command" "$HOME/.claude/settings.json" && jq -e ".env.DISABLE_AUTOUPDATER == \"1\"" "$HOME/.claude/settings.json"'

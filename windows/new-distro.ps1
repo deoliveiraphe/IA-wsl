@@ -1,10 +1,11 @@
 <#
  Cria uma distro WSL Ubuntu 26.04 nova e roda o bootstrap.
  Uso: powershell -ExecutionPolicy Bypass -File .\windows\new-distro.ps1 [-Name wsl-padrao] [-User dev] [-FullName "Nome Sobrenome"]
-        [-InstallDir C:\caminho] [-KeepAlive] [-OnlyKeepAlive] [-RemoveKeepAlive]
+        [-InstallDir C:\caminho] [-KeepAlive] [-OnlyKeepAlive] [-RemoveKeepAlive] [-Update]
  -KeepAlive        apos instalar, registra tarefa agendada que mantem a distro viva (sem janela, sem admin)
  -OnlyKeepAlive    registra a tarefa para uma distro ja existente, sem instalar nada
  -RemoveKeepAlive  remove a tarefa agendada e sai
+ -Update           atualiza uma distro ja existente (-Name): recopia este repo para /opt/ia-wsl e roda o install.sh de novo
 #>
 param(
   [string]$Name = "wsl-padrao",
@@ -14,7 +15,8 @@ param(
   [string]$RootfsPath = "",   # opcional: rootfs .wsl/.tar local (pula o download)
   [switch]$KeepAlive,
   [switch]$OnlyKeepAlive,
-  [switch]$RemoveKeepAlive
+  [switch]$RemoveKeepAlive,
+  [switch]$Update
 )
 $ErrorActionPreference = "Stop"
 $env:WSL_UTF8 = "1"
@@ -43,6 +45,14 @@ function Register-KeepAlive {
   Write-Host "Requer tambem em %USERPROFILE%\.wslconfig: [wsl2] vmIdleTimeout=-1 e [general] instanceIdleTimeout=-1"
 }
 
+function Copy-RepoToDistro($distro) {
+  $wslRepo = ((& wsl.exe -d $distro -u root -- wslpath -a ($repo -replace '\\','/')) | Out-String).Trim()
+  if ($LASTEXITCODE -ne 0 -or -not $wslRepo) { throw "wslpath falhou para $repo" }
+  Invoke-Wsl -d $distro -u root -- bash -c "chmod -R u+w /opt/ia-wsl 2>/dev/null; rm -rf /opt/ia-wsl && cp -r '$wslRepo' /opt/ia-wsl"
+  # Defesa contra clone com CRLF (core.autocrlf no Windows): normaliza para LF antes de rodar.
+  Invoke-Wsl -d $distro -u root -- bash -c "find /opt/ia-wsl -type f ! -name '*.ps1' ! -name '*.png' ! -name '*.ico' -exec sed -i 's/\r`$//' {} +"
+}
+
 if ($RemoveKeepAlive) {
   if (Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue) {
     Unregister-ScheduledTask -TaskName $taskName -Confirm:$false
@@ -51,6 +61,17 @@ if ($RemoveKeepAlive) {
   return
 }
 if ($OnlyKeepAlive) { Register-KeepAlive; return }
+
+if ($Update) {
+  $existing = (& wsl.exe -l -q) -replace "`0", "" | ForEach-Object { $_.Trim() } | Where-Object { $_ }
+  if ($existing -notcontains $Name) { throw "A distro '$Name' nao existe; use sem -Update para criar." }
+  $u = if ($User) { $User } else { ((& wsl.exe -d $Name -- whoami) | Out-String).Trim() }
+  if (-not $u -or $u -eq "root") { throw "Nao consegui descobrir o usuario da distro; passe -User." }
+  Copy-RepoToDistro $Name
+  Invoke-Wsl -d $Name -u root -- bash /opt/ia-wsl/bootstrap/install.sh $u
+  Write-Host "Distro '$Name' atualizada. Reinicie para garantir o systemd limpo: wsl --terminate $Name"
+  return
+}
 
 # Usuario padrao: login do Windows em minusculas, caracteres invalidos viram '-'.
 if (-not $User) {
@@ -109,11 +130,7 @@ $mkB64 = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($mkUser))  # s
 Invoke-Wsl -d $Name -u root -- bash -c "echo $mkB64 | base64 -d | bash -s -- $User $fnB64"
 Invoke-Wsl -d $Name -u root -- bash -c "printf '[user]\ndefault=$User\n' >> /etc/wsl.conf"
 
-$wslRepo = ((& wsl.exe -d $Name -u root -- wslpath -a ($repo -replace '\\','/')) | Out-String).Trim()
-if ($LASTEXITCODE -ne 0 -or -not $wslRepo) { throw "wslpath falhou para $repo" }
-Invoke-Wsl -d $Name -u root -- bash -c "rm -rf /opt/ia-wsl && cp -r '$wslRepo' /opt/ia-wsl"
-# Defesa contra clone com CRLF (core.autocrlf no Windows): normaliza para LF antes de rodar.
-Invoke-Wsl -d $Name -u root -- bash -c "find /opt/ia-wsl -type f ! -name '*.ps1' ! -name '*.png' ! -name '*.ico' -exec sed -i 's/\r`$//' {} +"
+Copy-RepoToDistro $Name
 Invoke-Wsl -d $Name -u root -- bash /opt/ia-wsl/bootstrap/install.sh $User
 Invoke-Wsl --terminate $Name
 

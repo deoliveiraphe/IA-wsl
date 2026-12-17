@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Reinicia servidor, host e coletor do Omnigent e mostra o status.
+systemctl --user restart omnigent.service omnigent-host.service ia-wsl-usage-collector.service
+sleep 8
+systemctl --user is-active omnigent.service omnigent-host.service ia-wsl-usage-collector.service
+PORT="$("$HOME/.local/bin/ia-wsl-omni-port")" && echo "Omnigent: http://localhost:$PORT"
+"$HOME/.local/bin/omnigent" server status 2>&1 | head -20

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Host daemon do Omnigent em foreground, ligado EXPLICITAMENTE ao servidor desta distro.
+export PATH="$HOME/.local/bin:$HOME/.local/share/fnm:$PATH"; eval "$(fnm env --shell bash 2>/dev/null)" || true
+PORT="$("$HOME/.local/bin/ia-wsl-omni-port")" || exit 1
+exec "$HOME/.local/bin/omnigent" host --server "http://127.0.0.1:$PORT" --no-open --non-interactive

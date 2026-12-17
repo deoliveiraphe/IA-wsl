@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Imprime a porta do servidor Omnigent DESTA distro (espera ate ~60 s).
+# A porta vem dos sockets em escuta dentro do cgroup do omnigent.service (nao usa `omnigent server status`,
+# que pode achar o servidor de outra distro na 6767, pois as distros WSL2 compartilham o localhost).
+for _ in $(seq 1 30); do
+  CG="$(systemctl --user show omnigent.service -p ControlGroup --value 2>/dev/null)"
+  PIDS="$(cat "/sys/fs/cgroup${CG}/cgroup.procs" 2>/dev/null | paste -sd'|')"
+  if [ -n "$PIDS" ]; then
+    for PORT in $(ss -Hltnp 2>/dev/null | grep -E "pid=($PIDS)," | awk '{print $4}' | sed 's/.*://' | sort -un); do
+      if curl -fs -m 3 "http://127.0.0.1:$PORT/v1/projects" >/dev/null; then echo "$PORT"; exit 0; fi
+    done
+  fi
+  sleep 2
+done
+echo "servidor Omnigent local nao encontrado" >&2; exit 1
