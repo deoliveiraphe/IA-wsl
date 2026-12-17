@@ -59,7 +59,9 @@ echo "== Chrome + fontes + libs"
 apt-get install -y -qq google-chrome-stable \
   fonts-liberation fonts-noto-color-emoji fonts-unifont fonts-wqy-zenhei fonts-ipafont-gothic \
   fonts-freefont-ttf xfonts-scalable \
-  libnss3 libatk-bridge2.0-0t64 libgtk-3-0t64 libgbm1 libxss1 libasound2t64 libxshmfence1 libdrm2 libxkbcommon0
+  libnss3 libatk-bridge2.0-0t64 libgtk-3-0t64 libgbm1 libxss1 libasound2t64 libxshmfence1 libdrm2 libxkbcommon0 \
+  libgl1 libegl1 libgl1-mesa-dri libglx-mesa0 libegl-mesa0 libvulkan1 mesa-vulkan-drivers mesa-utils wl-clipboard libnss3-tools
+# Sem os drivers Mesa (libgl1-mesa-dri etc.) o Chrome abre no WSLg mas a janela nao aparece.
 
 echo "== docker: grupo e servico"
 getent group docker >/dev/null || groupadd docker

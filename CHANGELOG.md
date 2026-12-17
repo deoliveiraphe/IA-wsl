@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.5
+- Chrome com janela no WSLg: instala os drivers graficos Mesa (`libgl1-mesa-dri`, `libegl-mesa0`, `libglx-mesa0`, `mesa-vulkan-drivers`, `mesa-utils`...) e `wl-clipboard`. Sem eles o Chrome abria sem mostrar a janela.
+- `verify.sh` confere os drivers Mesa.
+
 ## v1.0.4
 - `ia-wsl-login --status` e o `verify.sh` nao travam mais: checagens de login rodam sem terminal (sem prompt interativo) e com limite de tempo.
 

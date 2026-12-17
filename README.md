@@ -16,7 +16,7 @@ Set-Location $env:USERPROFILE
 # ===========================================================================
 # 1. Clonar
 if (Test-Path .\IA-wsl) { Write-Host "A pasta IA-wsl já existe: apague-a ou use-a" -ForegroundColor Red; return }
-git clone --branch v1.0.4 --depth 1 https://github.com/deoliveiraphe/IA-wsl.git
+git clone --branch v1.0.5 --depth 1 https://github.com/deoliveiraphe/IA-wsl.git
 if ($LASTEXITCODE -ne 0) { Write-Host "Falha no clone" -ForegroundColor Red; return }
 Set-Location .\IA-wsl
 
@@ -82,10 +82,10 @@ Set-Location $env:USERPROFILE
 ```
 
 ### 2. Clonar a versão
-Baixa a versão `v1.0.4` do repositório e entra na pasta.
+Baixa a versão `v1.0.5` do repositório e entra na pasta.
 
 ```powershell
-git clone --branch v1.0.4 --depth 1 https://github.com/deoliveiraphe/IA-wsl.git
+git clone --branch v1.0.5 --depth 1 https://github.com/deoliveiraphe/IA-wsl.git
 Set-Location .\IA-wsl
 ```
 
@@ -219,7 +219,7 @@ Atualiza a distro já criada para uma versão nova do repositório, sem recriá-
 
 ```powershell
 git -C "$env:USERPROFILE\IA-wsl" fetch --tags
-git -C "$env:USERPROFILE\IA-wsl" checkout v1.0.4
+git -C "$env:USERPROFILE\IA-wsl" checkout v1.0.5
 powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\IA-wsl\windows\new-distro.ps1" -Name ia-wsl -Update
 wsl --terminate ia-wsl
 ```
@@ -228,6 +228,7 @@ wsl --terminate ia-wsl
 - Host do Omnigent offline (projetos sem máquina disponível): dentro da distro, `ia-wsl-omni-restart`.
 - Omnigent não abre em http://localhost:6767: outra distro pode estar usando a porta; rode `omnigent server status` dentro da `ia-wsl` e use a porta mostrada.
 - Depois de um login novo, o host recarrega sozinho em alguns segundos; se não, `ia-wsl-omni-restart`.
+- **Chrome "abre" mas a janela não aparece:** faltam os drivers gráficos (corrigido na v1.0.5). Em instalações antigas: `sudo apt-get install -y libgl1 libegl1 libgl1-mesa-dri libglx-mesa0 libegl-mesa0 libvulkan1 mesa-vulkan-drivers mesa-utils` e abra de novo com `google-chrome`.
 
 ## Versões (v1.0 congelada)
 Tudo fica fixo em `bootstrap/versions.env` (tabela em [VERSIONS.md](VERSIONS.md)); `verify.sh` confere as versões exatas.

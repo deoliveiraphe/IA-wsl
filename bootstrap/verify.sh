@@ -34,7 +34,7 @@ chk python3 python3 --version; exact uv "$UV_VERSION" uv --version;   chk pipx p
 chk docker docker --version; chk compose docker compose version; chk buildx docker buildx version
 chk docker-run bash -c 'docker info --format "server {{.ServerVersion}}" 2>/dev/null || sudo -n docker info --format "server {{.ServerVersion}}"'
 chk docker-grp bash -c 'id -nG "$(id -un)" | tr " " "\n" | grep -x docker'
-chk chrome google-chrome-stable --version; chk xvfb bash -c 'command -v Xvfb'
+chk chrome google-chrome-stable --version; chk mesa bash -c 'dpkg -s libgl1-mesa-dri libegl-mesa0 >/dev/null && echo mesa-dri'; chk xvfb bash -c 'command -v Xvfb'
 chk xdg-open bash -c 'command -v xdg-open'
 chk fonts bash -c 'fc-list | grep -ci "noto color emoji\|liberation" | grep -v "^0$"'
 exact claude "$CLAUDE_VERSION" claude --version; exact codex "$CODEX_VERSION" codex --version; chk agy agy --version
