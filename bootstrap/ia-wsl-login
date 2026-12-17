@@ -22,25 +22,28 @@ have() { command -v "$1" >/dev/null 2>&1; }
 installed() { have "$1"; }
 
 # status_of <tool>: retorna 0 conectado, 1 pendente, 2 nao instalado
+# Checagem silenciosa: sem terminal (nada de prompt interativo) e com limite de tempo.
+q() { timeout 15 "$@" </dev/null >/dev/null 2>&1; }
+
 status_of() {
   case "$1" in
     claude)
       have claude || return 2
-      if claude auth status --text >/dev/null 2>&1; then return 0; fi
+      if q claude auth status --text; then return 0; fi
       [ -s "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.credentials.json" ] ;;
     codex)
       have codex || return 2
-      codex login status >/dev/null 2>&1 ;;
+      q codex login status ;;
     agy)
       have agy || return 2
       [ -s "$HOME/.gemini/antigravity-cli/antigravity-oauth-token" ] ||
         [ -s "$HOME/.config/antigravity/credential-user-scope" ] ;;
     gh)
       have gh || return 2
-      gh auth status >/dev/null 2>&1 ;;
+      q gh auth status ;;
     glab)
       have glab || return 2
-      glab auth status >/dev/null 2>&1 ;;
+      q glab auth status ;;
     databricks)
       have databricks || return 2
       if [ -r "$HOME/.databrickscfg" ] && grep -Eq '^[[:space:]]*host[[:space:]]*=' "$HOME/.databrickscfg"; then

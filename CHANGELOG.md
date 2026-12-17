@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.0.4
+- `ia-wsl-login --status` e o `verify.sh` nao travam mais: checagens de login rodam sem terminal (sem prompt interativo) e com limite de tempo.
+
 ## v1.0.3
 - `verify.sh`: checa o host pela API (`/v1/hosts`); `server status` so enxerga host em modo local.
 - `verify.sh`: antes do primeiro reinicio (systemd ainda nao subiu) os servicos aparecem como PENDENTE, nao FALHA.
