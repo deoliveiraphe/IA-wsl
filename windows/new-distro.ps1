@@ -112,6 +112,8 @@ Invoke-Wsl -d $Name -u root -- bash -c "printf '[user]\ndefault=$User\n' >> /etc
 $wslRepo = ((& wsl.exe -d $Name -u root -- wslpath -a ($repo -replace '\\','/')) | Out-String).Trim()
 if ($LASTEXITCODE -ne 0 -or -not $wslRepo) { throw "wslpath falhou para $repo" }
 Invoke-Wsl -d $Name -u root -- bash -c "rm -rf /opt/ia-wsl && cp -r '$wslRepo' /opt/ia-wsl"
+# Defesa contra clone com CRLF (core.autocrlf no Windows): normaliza para LF antes de rodar.
+Invoke-Wsl -d $Name -u root -- bash -c "find /opt/ia-wsl -type f ! -name '*.ps1' ! -name '*.png' ! -name '*.ico' -exec sed -i 's/\r`$//' {} +"
 Invoke-Wsl -d $Name -u root -- bash /opt/ia-wsl/bootstrap/install.sh $User
 Invoke-Wsl --terminate $Name
 

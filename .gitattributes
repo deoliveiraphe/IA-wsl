@@ -1,0 +1,6 @@
+# Scripts e arquivos lidos no Linux sempre com LF (git clone no Windows converte para CRLF e quebra o bash)
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.ico binary
+*.wsl binary
