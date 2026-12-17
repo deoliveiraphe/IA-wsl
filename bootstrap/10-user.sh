@@ -73,7 +73,7 @@ UNIT
 ln -sf "$UD/omnigent.service" "$UD/default.target.wants/omnigent.service"
 
 echo "== Host do Omnigent (servico) + recarga automatica ao fazer login nas CLIs"
-install -d "$HOME/.local/bin" "$HOME/.claude" "$HOME/.codex" "$HOME/.gemini"   # PathChanged exige o diretorio
+install -d "$HOME/.local/bin" "$HOME/.claude" "$HOME/.codex" "$HOME/.gemini/antigravity-cli"   # PathChanged exige o diretorio
 for f in ia-wsl-omni-port ia-wsl-host-run ia-wsl-omni-restart ia-wsl-login; do install -m755 "$SELF_DIR/$f" "$HOME/.local/bin/$f"; done
 cat > "$UD/omnigent-host.service" <<'UNIT'
 [Unit]
@@ -105,8 +105,7 @@ Description=Observa credenciais das CLIs (claude, codex, agy)
 [Path]
 PathChanged=%h/.claude/.credentials.json
 PathChanged=%h/.codex/auth.json
-PathChanged=%h/.gemini/oauth_creds.json
-PathChanged=%h/.gemini/antigravity/oauth_creds.json
+PathChanged=%h/.gemini/antigravity-cli/antigravity-oauth-token
 Unit=omnigent-host-reload.service
 
 [Install]
