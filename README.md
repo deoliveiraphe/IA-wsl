@@ -6,23 +6,26 @@ Sem agentes, skills, credenciais ou configs pessoais.
 
 ## Instalação rápida (copiar e colar no PowerShell)
 
-Faz tudo em ordem: clona, instala, define a senha, torna padrão, mantém ligada e (se você confirmar) apaga a distro antiga. Ajuste as 3 variáveis da primeira linha. O bloco inteiro roda dentro de `& { }`, então ele para no primeiro erro.
+Faz tudo em ordem: clona, instala, define a senha, torna padrão, mantém ligada (se você confirmar) apaga a distro antiga e abre o menu de logins. Ajuste as 3 variáveis da primeira linha. O bloco inteiro roda dentro de `& { }`, então ele para no primeiro erro.
 
 ```powershell
 & {
 $Nome = "ia-wsl"; $Antiga = "Ubuntu"; $Usuario = "Seu Nome"
 Set-Location $env:USERPROFILE
 
+# ===========================================================================
 # 1. Clonar
 if (Test-Path .\IA-wsl) { Write-Host "A pasta IA-wsl já existe: apague-a ou use-a" -ForegroundColor Red; return }
 git clone --branch v1.0.2 --depth 1 https://github.com/deoliveiraphe/IA-wsl.git
 if ($LASTEXITCODE -ne 0) { Write-Host "Falha no clone" -ForegroundColor Red; return }
 Set-Location .\IA-wsl
 
+# ===========================================================================
 # 2. Instalar
 powershell -ExecutionPolicy Bypass -File .\windows\new-distro.ps1 -Name $Nome -FullName $Usuario
 if ($LASTEXITCODE -ne 0) { Write-Host "Instalação falhou" -ForegroundColor Red; return }
 
+# ===========================================================================
 # 3. Definir a senha do seu usuário Linux (é a senha do sudo)
 $Login = (wsl -d $Nome -- whoami | Out-String).Trim()
 Write-Host "Defina a senha do usuário '$Login':" -ForegroundColor Cyan
@@ -30,23 +33,28 @@ wsl -d $Nome -u root -- passwd $Login
 $pede = Read-Host "O sudo deve pedir essa senha? (s/N)"
 if ($pede -eq "s") { wsl -d $Nome -u root -- rm -f /etc/sudoers.d/$Login; Write-Host "sudo agora pede senha." -ForegroundColor Green }
 
+# ===========================================================================
 # 4. Tornar padrão e manter sempre ligada
 wsl --set-default $Nome
 powershell -ExecutionPolicy Bypass -File .\windows\new-distro.ps1 -Name $Nome -OnlyKeepAlive
 
+# ===========================================================================
 # 5. Apagar a antiga (só digitando APAGAR; não tem volta e não faz backup)
 $ok = Read-Host "Digite APAGAR para remover a distro '$Antiga' (Enter para manter)"
 if ($ok -ceq "APAGAR") { wsl --unregister $Antiga; Write-Host "'$Antiga' removida." -ForegroundColor Green }
 else { Write-Host "'$Antiga' mantida." -ForegroundColor Yellow }
 
-# 6. Reiniciar o WSL e subir a nova
+# ===========================================================================
+# 6. Reiniciar o WSL e subir a nova (o host do Omnigent sobe sozinho)
 wsl --shutdown
 Start-Sleep 5
-wsl -d $Nome -- bash -lc "sleep 15; omnigent server status"
+wsl -d $Nome -- bash -lc "sleep 20; omnigent server status"
 wsl -l -v
 
-# 7. (Opcional) Fazer os logins das ferramentas (menu interativo)
-wsl -d $Nome -- bash -lc ia-wsl-login
+# ===========================================================================
+# 7. Logins (Claude, Codex, agy, GitHub, GitLab, Databricks, Git)
+$log = Read-Host "Fazer os logins agora? (S/n)"
+if ($log -ne "n") { wsl -d $Nome -- bash -lc "ia-wsl-login" }
 }
 ```
 
