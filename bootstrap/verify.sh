@@ -20,7 +20,12 @@ exact() { # nome esperado comando...  (a versao esperada deve aparecer como pala
   if printf '%s' "$out" | grep -Eq "(^|[^0-9.])v?${want//./\\.}([^0-9.]|$)"; then printf 'OK     %-12s %s (esperado %s)\n' "$n" "$out" "$want"
   else printf 'FALHA  %-12s %s (esperado %s)\n' "$n" "$out" "$want"; fail=1; fi
 }
-chk systemd   bash -c '[ "$(ps -p1 -o comm=)" = systemd ] && echo systemd PID1'
+# Logo apos a 1a instalacao o systemd ainda nao subiu (so depois de reiniciar a distro):
+# checagens de servico ficam PENDENTE em vez de FALHA.
+SYSD=0; [ "$(ps -p1 -o comm=)" = systemd ] && SYSD=1
+svc() { if [ $SYSD -eq 1 ]; then chk "$@"; else printf 'PEND.  %-12s reinicie a distro (wsl --terminate) e rode o verify de novo\n' "$1"; pend=1; fi; }
+pend=0
+svc systemd   bash -c 'echo systemd PID1'
 chk git git --version;       chk gh gh --version;     chk glab glab --version
 chk jq jq --version;         chk curl curl --version; chk wget wget --version
 chk zip zip -v;              chk unzip unzip -v;      chk gcc gcc --version
@@ -34,18 +39,20 @@ chk xdg-open bash -c 'command -v xdg-open'
 chk fonts bash -c 'fc-list | grep -ci "noto color emoji\|liberation" | grep -v "^0$"'
 exact claude "$CLAUDE_VERSION" claude --version; exact codex "$CODEX_VERSION" codex --version; chk agy agy --version
 exact omnigent "$OMNIGENT_VERSION" bash -c 'uv tool list | grep "^omnigent "'
-chk omni-svc bash -c 'systemctl --user is-active omnigent.service'
-chk host-svc  bash -c 'systemctl --user is-active omnigent-host.service'
-chk host-path bash -c 'systemctl --user is-active omnigent-host-reload.path'
-chk host-conn bash -c 'P="$(ia-wsl-omni-port)" || exit 1; for _ in $(seq 1 30); do curl -fsS -m5 "http://127.0.0.1:$P/v1/hosts" 2>/dev/null | grep -q "\"status\":\"online\"" && { echo "host online (porta $P)"; exit 0; }; sleep 3; done; omnigent host status 2>&1 | head -5; exit 1'
+svc omni-svc bash -c 'systemctl --user is-active omnigent.service'
+svc host-svc  bash -c 'systemctl --user is-active omnigent-host.service'
+svc host-path bash -c 'systemctl --user is-active omnigent-host-reload.path'
+svc host-conn bash -c 'P="$(ia-wsl-omni-port)" || exit 1; for _ in $(seq 1 30); do curl -fsS -m5 "http://127.0.0.1:$P/v1/hosts" 2>/dev/null | grep -q "\"status\":\"online\"" && { echo "host online (porta $P)"; exit 0; }; sleep 3; done; omnigent host status 2>&1 | head -5; exit 1'
 chk login-helper bash -c 'test -x "$HOME/.local/bin/ia-wsl-login" && ia-wsl-login --status >/dev/null && echo ok'
-chk uso-svc bash -c 'systemctl --user is-active ia-wsl-usage-collector.service'
+svc uso-svc bash -c 'systemctl --user is-active ia-wsl-usage-collector.service'
 chk uso-ext bash -c '"$(uv tool dir)/omnigent/bin/python" -c "import importlib.metadata as m; print(m.version(\"ia-wsl-omnigent-uso\"))"'
 chk statusline bash -c 'jq -e ".statusLine.command" "$HOME/.claude/settings.json" && jq -e ".env.DISABLE_AUTOUPDATER == \"1\"" "$HOME/.claude/settings.json"'
 chk patch-ui bash -c 'grep -rl "Nova sess" "$(uv tool dir)"/omnigent/lib/python3.12/site-packages/omnigent/server/static/web-ui/assets | head -1 | grep .'
 chk apt-hold bash -c 'apt-mark showhold | grep -c . | grep -v "^0$"'
-chk linger bash -c 'loginctl show-user "$(id -un)" -p Linger | grep -x Linger=yes'
+svc linger bash -c 'loginctl show-user "$(id -un)" -p Linger | grep -x Linger=yes'
 exact databricks "$DATABRICKS_VERSION" databricks --version
 [ ! -e "$HOME/.databrickscfg" ] && echo "OK     databrickscfg ausente (login pendente)" || echo "INFO   ~/.databrickscfg existe"
-[ $fail -eq 0 ] && echo "RESULTADO: TUDO OK" || echo "RESULTADO: HA FALHAS"
+if [ $fail -ne 0 ]; then echo "RESULTADO: HA FALHAS"
+elif [ $pend -ne 0 ]; then echo "RESULTADO: OK ATE AQUI (servicos pendentes: reinicie a distro e rode de novo)"
+else echo "RESULTADO: TUDO OK"; fi
 exit $fail

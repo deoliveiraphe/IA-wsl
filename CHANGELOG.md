@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.3
+- `verify.sh`: checa o host pela API (`/v1/hosts`); `server status` so enxerga host em modo local.
+- `verify.sh`: antes do primeiro reinicio (systemd ainda nao subiu) os servicos aparecem como PENDENTE, nao FALHA.
+- `verify.sh`: corrige a checagem do `ia-wsl-login`.
+- Recarga do host observa a credencial real do agy (`~/.gemini/antigravity-cli/antigravity-oauth-token`).
+
 ## v1.0.2
 - Host do Omnigent como servico systemd (`omnigent-host.service`), conectado ao servidor da propria distro; sem comando manual.
 - Recarga automatica do host quando as credenciais de claude, codex ou agy mudam.
